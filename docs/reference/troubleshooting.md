@@ -2,13 +2,13 @@
 
 ## Logs
 
-Under **System → Logs** you see the backend's newest 2000 log lines, live, with a level filter, search and a download as a text file. It needs the **View logs** permission (admins always have it), since logs can hold IP addresses, usernames and email addresses.
-
-The lines live in memory, so they start over when the backend restarts. Older ones are still on the server:
+Read the backend's logs on the server, in the folder with your `docker-compose.yml`:
 
 ```bash
 docker compose logs backend
 ```
+
+Add `-f` to follow new lines live, `--tail 200` for only the last 200 lines, or `frontend` instead of `backend` for the status page and panel.
 
 **Help** in the panel shows the state of your installation, with links to Discord, GitHub and Docker Hub.
 

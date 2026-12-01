@@ -31,7 +31,7 @@ Permissions come in groups:
 | Services | view, add, edit, delete, check now, and add, edit or delete groups |
 | Settings | general, appearance, monitoring, time and region, notifications |
 | Activity | view the activity log |
-| System | view, email settings, backups, logs |
+| System | view, email settings, backups |
 | Users | view, create, edit, delete |
 | Roles | view, create, edit, delete |
 
