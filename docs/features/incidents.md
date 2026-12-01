@@ -52,8 +52,14 @@ Planned maintenance is yellow, maintenance in progress blue. A service that is d
 
 Cancelled maintenance can be brought back.
 
+## Notices on the status page
+
+The top of the status page shows cards for services that are down or slow, ongoing incidents, maintenance in progress and planned maintenance. Every update on an incident or maintenance page has an info button that shows which services it covered at that moment.
+
+Choose which cards show under **Settings → Appearance → Notices on the status page**. Hiding a card only leaves out the card at the top: every service still shows its own status in the list below.
+
 ## Notifications
 
-Posting, updating and resolving incidents, and maintenance that is planned, starts, ends or is cancelled, can go to [Discord, email and the panel notifications](/features/notifications). Link previews of an incident or maintenance page show its live status when you share it.
+Posting, updating and resolving incidents, and maintenance that is planned, starts, ends or is cancelled, can go to [Discord, Slack, your webhook and email](/features/notifications). Link previews of an incident or maintenance page show its live status when you share it.
 
 Who can post, edit or delete incidents and maintenance is set with [roles](/features/users).

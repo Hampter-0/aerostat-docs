@@ -34,7 +34,7 @@ If you changed `docker-compose.yml` yourself, compare it with the `.bak` copy an
 
 ## Update notices
 
-The panel shows the running version at the bottom of the sidebar. When a newer release is out, people with the View system permission see a notice on the dashboard with a link to the release notes and a button that copies the update command. AeroStat checks GitHub for this every six hours and sends nothing about your installation; set `UPDATE_CHECK=false` to turn it off.
+The panel shows the running version at the bottom of the sidebar. When a newer release is out, people with the View system permission see a notice on the dashboard with a link to the release notes and a button that copies the update command. AeroStat reads the public releases feed on GitHub every six hours, and right away when you click **Check for updates** under **System → Updates**. Nothing about your installation is sent; set `UPDATE_CHECK=false` to turn it off.
 
 ## Automatic updates
 

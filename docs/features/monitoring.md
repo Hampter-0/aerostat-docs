@@ -7,16 +7,19 @@ Add services under **Services → Add service** and pick a check type:
 | HTTP(S) | a URL, like `https://example.com/health` | it answers with one of the expected status codes (200 by default) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
 | Ping | a host name or IP address | it answers a ping (ICMP) |
-| TCP port | a host and port, like `mail.example.com:25` | a connection opens. For anything without a check of its own |
+| TCP port | a host and port, like `example.com:8080` | a connection opens. For anything without a check of its own |
 | Docker container | a container, picked from a list | the container runs and is not unhealthy. See [Docker containers](#docker-containers) |
 | PostgreSQL | a host, optionally with a port (5432) | it answers like a PostgreSQL server |
 | MySQL or MariaDB | a host, optionally with a port (3306) | it greets like a MySQL or MariaDB server |
 | Redis | a host, optionally with a port (6379) | it answers `PING` |
+| SMTP | a mail server, optionally with a port (25), like `mail.example.com:587` | it greets with `220`. On port 465 over TLS, with a valid certificate |
+| IMAP | a mail server, optionally with a port (143), like `mail.example.com:993` | it greets with `* OK`. On port 993 over TLS, with a valid certificate |
+| POP3 | a mail server, optionally with a port (110), like `mail.example.com:995` | it greets with `+OK`. On port 995 over TLS, with a valid certificate |
 | Minecraft Java | a server address, optionally with a port (25565) | it answers the server list ping |
 | Minecraft Bedrock | a server address, optionally with a port (19132) | it answers a Bedrock ping |
 | Source game | a server address, optionally with a port (27015) | it answers a server info query. For CS2, Rust, Garry's Mod, ARK and other Source games |
 
-The database checks need no password: they speak the first few bytes of the real protocol, so a database that hangs counts as down even when its port is open. A server that answers "log in first" is up. Inside a Docker network a short name such as `db` works too.
+The database and mail checks need no password: they speak the first few bytes of the real protocol, so a server that hangs counts as down even when its port is open. A server that answers "log in first" is up. The mail checks never send mail. Inside a Docker network a short name such as `db` works too.
 
 Every check has a timeout of 10 seconds and runs every 30 seconds up to every 24 hours. A service is marked down after two failed checks in a row; change this under **Settings → Monitoring**.
 
@@ -70,7 +73,7 @@ Notifications say why a check failed, for example the status code, a missing key
 
 ## Groups
 
-Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other.
+Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/features/notifications#notify-for-the-whole-group).
 
 ## Slower than usual
 
@@ -81,7 +84,7 @@ AeroStat warns when a service answers much slower than usual. Every minute it lo
 
 Change the percentage and the "3 of the last 5" under **Settings → Monitoring**. Per service you can set **Slow above (ms)** for a fixed limit, or turn **Warn when it answers slowly** off for a service whose speed always varies.
 
-You get one message on Discord, by email and in the panel, the status page shows a notice, and the service shows **Slower than usual** in yellow. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
+You get one message on Discord, Slack, your webhook and by email, the status page shows a notice, and the service shows **Slower than usual** in yellow. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
 
 ## Check log
 

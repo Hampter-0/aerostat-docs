@@ -28,7 +28,7 @@ features:
     details: Post incidents with their real start and end time, and plan maintenance ahead.
     link: /features/incidents
   - title: Notifications
-    details: Discord, email and a notification in the panel when a service goes down or comes back.
+    details: Discord, Slack, your own webhook and email when a service goes down or comes back, one message per group if you like.
     link: /features/notifications
   - title: Users and roles
     details: Admins with full access, roles with fine-grained permissions, and suspended accounts.
