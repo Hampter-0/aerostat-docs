@@ -29,7 +29,7 @@ Each change shows up under **Activity** in the panel.
 
 ## create-admin
 
-Accounts made with `create-admin` are admins and the [owner](/features/users#owner) of the install. Running it again for an existing account sets a new password and lifts a suspension, so it also works as a way back in.
+Accounts made with `create-admin` are admins and the [owner](/docs/features/users#owner) of the install. Running it again for an existing account sets a new password and lifts a suspension, so it also works as a way back in.
 
 It runs on its own too, without opening the CLI:
 

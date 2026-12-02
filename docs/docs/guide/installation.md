@@ -35,10 +35,10 @@ DATABASE_URL=postgres://aerostat:your-long-password@postgres:5432/aerostat
 openssl rand -hex 32
 ```
 
-All other settings can stay as they are. They are explained on [Configuration](/guide/configuration).
+All other settings can stay as they are. They are explained on [Configuration](/docs/guide/configuration).
 
 ::: tip Keep your .env safe
-Keep a copy of `.env` next to your [backups](/features/backups). Without the same `SECRET_KEY`, everyone has to set up their authenticator app again.
+Keep a copy of `.env` next to your [backups](/docs/features/backups). Without the same `SECRET_KEY`, everyone has to set up their authenticator app again.
 :::
 
 ## 3. Start it
@@ -56,7 +56,7 @@ To check containers on this server, also start the read-only Docker proxy. Set t
 COMPOSE_PROFILES=postgres,docker
 ```
 
-Using your own Postgres? Then it's just `COMPOSE_PROFILES=docker`. See [Docker containers](/features/monitoring#docker-containers).
+Using your own Postgres? Then it's just `COMPOSE_PROFILES=docker`. See [Docker containers](/docs/features/monitoring#docker-containers).
 :::
 
 ## 4. Create your admin account
@@ -71,7 +71,7 @@ The status page is now on `http://your-server:3000` and the panel on `http://you
 
 Port 3000 taken already? Set `AEROSTAT_PORT` in `.env` to a free port and run step 3 again. The backend, Redis and Postgres don't use any ports on the server.
 
-Next, put it [behind a reverse proxy](/guide/reverse-proxy) for HTTPS.
+Next, put it [behind a reverse proxy](/docs/guide/reverse-proxy) for HTTPS.
 
 ## Using your own Postgres
 

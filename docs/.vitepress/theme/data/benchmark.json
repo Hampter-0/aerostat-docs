@@ -1,0 +1,273 @@
+{
+  "machine": {
+    "cpus": 16,
+    "memory_gb": 7.7,
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "os": "Docker Desktop",
+    "docker": "29.9.3"
+  },
+  "versions": {
+    "aerostat": "0.34.1",
+    "uptime_kuma": "2.5.13"
+  },
+  "interval_seconds": 30,
+  "warmup_seconds": 60,
+  "measure_seconds": 180,
+  "images": {
+    "aerostat-backend": {
+      "image": "hampternom/aerostat-backend:latest",
+      "mb": 236.5
+    },
+    "aerostat-frontend": {
+      "image": "hampternom/aerostat-frontend:latest",
+      "mb": 296.1
+    },
+    "aerostat-postgres": {
+      "image": "postgres:17-alpine",
+      "mb": 404.1
+    },
+    "aerostat-redis": {
+      "image": "redis:7-alpine",
+      "mb": 55.3
+    },
+    "target": {
+      "image": "nginx:1.27-alpine",
+      "mb": 70.2
+    },
+    "uptime-kuma": {
+      "image": "louislam/uptime-kuma:2-slim",
+      "mb": 823.9
+    }
+  },
+  "startup_aerostat": [
+    {
+      "backend": 1.2538444999954663,
+      "page": 2.424498400010634
+    },
+    {
+      "backend": 1.220107899978757,
+      "page": 2.0128183999913745
+    },
+    {
+      "backend": 1.2620688000170048,
+      "page": 2.1524749000091106
+    }
+  ],
+  "startup_kuma": [
+    {
+      "page": 3.0606498999986798
+    },
+    {
+      "page": 2.898634899989702
+    },
+    {
+      "page": 3.0076043999870308
+    }
+  ],
+  "load": [
+    {
+      "tool": "aerostat",
+      "monitors": 0,
+      "seconds_until_all_run": 0,
+      "checks_last_minute": 0,
+      "containers": {
+        "aerostat-backend": {
+          "cpu_avg": 0.04,
+          "cpu_max": 0.32,
+          "mem_avg": 3.2,
+          "mem_max": 3.2,
+          "samples": 36
+        },
+        "aerostat-frontend": {
+          "cpu_avg": 0.02,
+          "cpu_max": 0.03,
+          "mem_avg": 38.9,
+          "mem_max": 39.0,
+          "samples": 36
+        },
+        "aerostat-postgres": {
+          "cpu_avg": 2.3,
+          "cpu_max": 6.04,
+          "mem_avg": 49.5,
+          "mem_max": 51.0,
+          "samples": 36
+        },
+        "aerostat-redis": {
+          "cpu_avg": 2.21,
+          "cpu_max": 6.66,
+          "mem_avg": 4.1,
+          "mem_max": 4.6,
+          "samples": 36
+        }
+      }
+    },
+    {
+      "tool": "kuma",
+      "monitors": 0,
+      "seconds_until_all_run": 0,
+      "checks_last_minute": 0,
+      "containers": {
+        "uptime-kuma": {
+          "cpu_avg": 0.66,
+          "cpu_max": 0.78,
+          "mem_avg": 105.7,
+          "mem_max": 106.2,
+          "samples": 42
+        }
+      }
+    },
+    {
+      "tool": "aerostat",
+      "monitors": 100,
+      "seconds_until_all_run": 32,
+      "checks_last_minute": 200,
+      "containers": {
+        "aerostat-backend": {
+          "cpu_avg": 0.36,
+          "cpu_max": 0.01,
+          "mem_avg": 4.6,
+          "mem_max": 4.8,
+          "samples": 36
+        },
+        "aerostat-frontend": {
+          "cpu_avg": 0.02,
+          "cpu_max": 0.0,
+          "mem_avg": 38.1,
+          "mem_max": 38.1,
+          "samples": 36
+        },
+        "aerostat-postgres": {
+          "cpu_avg": 2.51,
+          "cpu_max": 5.96,
+          "mem_avg": 43.5,
+          "mem_max": 47.8,
+          "samples": 36
+        },
+        "aerostat-redis": {
+          "cpu_avg": 2.11,
+          "cpu_max": 3.95,
+          "mem_avg": 5.0,
+          "mem_max": 5.8,
+          "samples": 36
+        }
+      }
+    },
+    {
+      "tool": "kuma",
+      "monitors": 100,
+      "seconds_until_all_run": 74,
+      "checks_last_minute": 200,
+      "containers": {
+        "uptime-kuma": {
+          "cpu_avg": 3.17,
+          "cpu_max": 5.44,
+          "mem_avg": 138.0,
+          "mem_max": 142.5,
+          "samples": 42
+        }
+      }
+    },
+    {
+      "tool": "aerostat",
+      "monitors": 500,
+      "seconds_until_all_run": 32,
+      "checks_last_minute": 1000,
+      "containers": {
+        "aerostat-backend": {
+          "cpu_avg": 1.48,
+          "cpu_max": 7.58,
+          "mem_avg": 8.6,
+          "mem_max": 9.5,
+          "samples": 37
+        },
+        "aerostat-frontend": {
+          "cpu_avg": 0.02,
+          "cpu_max": 0.04,
+          "mem_avg": 38.3,
+          "mem_max": 38.3,
+          "samples": 37
+        },
+        "aerostat-postgres": {
+          "cpu_avg": 3.84,
+          "cpu_max": 12.87,
+          "mem_avg": 61.1,
+          "mem_max": 62.5,
+          "samples": 37
+        },
+        "aerostat-redis": {
+          "cpu_avg": 2.08,
+          "cpu_max": 3.97,
+          "mem_avg": 6.3,
+          "mem_max": 6.8,
+          "samples": 37
+        }
+      }
+    },
+    {
+      "tool": "kuma",
+      "monitors": 500,
+      "seconds_until_all_run": 335,
+      "checks_last_minute": 1013,
+      "containers": {
+        "uptime-kuma": {
+          "cpu_avg": 11.23,
+          "cpu_max": 13.05,
+          "mem_avg": 158.6,
+          "mem_max": 161.2,
+          "samples": 42
+        }
+      }
+    },
+    {
+      "tool": "aerostat",
+      "monitors": 1000,
+      "seconds_until_all_run": 32,
+      "checks_last_minute": 2000,
+      "containers": {
+        "aerostat-backend": {
+          "cpu_avg": 2.97,
+          "cpu_max": 16.03,
+          "mem_avg": 13.0,
+          "mem_max": 14.1,
+          "samples": 37
+        },
+        "aerostat-frontend": {
+          "cpu_avg": 0.02,
+          "cpu_max": 0.08,
+          "mem_avg": 38.1,
+          "mem_max": 38.3,
+          "samples": 37
+        },
+        "aerostat-postgres": {
+          "cpu_avg": 5.53,
+          "cpu_max": 22.45,
+          "mem_avg": 75.8,
+          "mem_max": 80.2,
+          "samples": 37
+        },
+        "aerostat-redis": {
+          "cpu_avg": 2.04,
+          "cpu_max": 4.39,
+          "mem_avg": 6.8,
+          "mem_max": 7.3,
+          "samples": 37
+        }
+      }
+    },
+    {
+      "tool": "kuma",
+      "monitors": 1000,
+      "seconds_until_all_run": 669,
+      "checks_last_minute": 2031,
+      "containers": {
+        "uptime-kuma": {
+          "cpu_avg": 21.31,
+          "cpu_max": 43.58,
+          "mem_avg": 186.5,
+          "mem_max": 190.1,
+          "samples": 43
+        }
+      }
+    }
+  ]
+}

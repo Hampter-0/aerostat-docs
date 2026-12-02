@@ -10,13 +10,13 @@ Admin is a switch on the user's page, not a role. Only an admin can make someone
 
 ## Owner
 
-Accounts made with [`create-admin`](/reference/cli) are admins and the owner of the install. The owner is protected:
+Accounts made with [`create-admin`](/docs/reference/cli) are admins and the owner of the install. The owner is protected:
 
 - Nobody else can change or delete the owner's account.
 - Only the owner can change, suspend or delete another admin, take admin away from someone, or reset their password, email or two-factor.
 - Someone who isn't an admin can only manage users who have no more rights than they have.
 
-So one stolen admin account can't lock the owner out. To hand over the install, use `set-owner` in the [command line](/reference/cli).
+So one stolen admin account can't lock the owner out. To hand over the install, use `set-owner` in the [command line](/docs/reference/cli).
 
 ## Roles
 
@@ -45,10 +45,10 @@ Tick **Suspended** on a user's page to stop them without deleting the account:
 - They get no email notifications.
 - Their activity and settings stay, so turning it off again puts everything back.
 
-Nobody can suspend themselves or the owner, and only the owner can suspend an admin. Locked out of every admin account? `unsuspend` in the [command line](/reference/cli) works from the server.
+Nobody can suspend themselves or the owner, and only the owner can suspend an admin. Locked out of every admin account? `unsuspend` in the [command line](/docs/reference/cli) works from the server.
 
 ## Activity log
 
 Everything people change in the panel shows up under **Activity**: who did it, when, and from which IP address, with search and filters. Changes made with the command line show up there too.
 
-When someone changes your password or email in the panel, you get an [email about it](/features/sign-in#security-emails).
+When someone changes your password or email in the panel, you get an [email about it](/docs/features/sign-in#security-emails).

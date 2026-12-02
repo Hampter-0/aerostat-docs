@@ -4,6 +4,8 @@ AeroStat can tell you when something happens on Discord, Slack, your own webhook
 
 ## Discord, Slack and your own webhook
 
+![The integrations for Discord, Slack, your own webhook and email](/screenshots/integrations.png)
+
 **Settings → Notifications → Integrations** shows a card for every channel. Search them or pick a category. Click **Configure webhook** on a card to set it up:
 
 - **Discord**: in Discord, Server settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.
@@ -17,7 +19,7 @@ The events you can pick:
 
 - a service goes down (after two failed checks in a row) or comes back up, with how long it was down
 - the HTTPS certificate of a service runs out soon (off by default, since a channel is often public)
-- services answer much slower than usual, and when they are back to normal (see [Monitoring](/features/monitoring#slower-than-usual))
+- services answer much slower than usual, and when they are back to normal (see [Monitoring](/docs/features/monitoring#slower-than-usual))
 - an incident is posted, updated or resolved (not for a past incident you add afterwards)
 - maintenance is planned, starts, ends or is cancelled
 
@@ -64,6 +66,8 @@ const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers
 Anything other than a `2xx` answer counts as failed and shows up in the [delivery log](#delivery-log).
 
 ## Message templates
+
+![Editing a message template with a live preview](/screenshots/template.png)
 
 ::: v-pre
 **Settings → Notifications → Message templates** lists every message AeroStat sends, with its subject and whether it is on. Click **Edit** to change one.
@@ -115,9 +119,11 @@ A field you empty goes back to the built-in wording. If a template can't be fill
 
 ## Email
 
+![The mail server settings](/screenshots/email.png)
+
 Panel users can get the same notifications by email. Set up your mail server under **Settings → Email**: host, port, username, password, encryption, from address and from name. **Send test email** checks that it works. The password is stored encrypted and never shown again. **Disable mail** stops all email, also security emails, until you turn it back on.
 
-You can also put the mail server in `.env` instead, see [Configuration](/guide/configuration#email). Settings saved in the panel are used instead of the ones in `.env`. Empty the host in the panel to use `.env` again.
+You can also put the mail server in `.env` instead, see [Configuration](/docs/guide/configuration#email). Settings saved in the panel are used instead of the ones in `.env`. Empty the host in the panel to use `.env` again.
 
 ### Email layout
 

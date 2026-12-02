@@ -2,7 +2,7 @@
 
 A **code theme** changes how the status page and the panel look with your own CSS, and can add HTML and JavaScript to the status page. You add themes under **Settings → Themes**: write one there, or upload it as a zip.
 
-For only changing colours you don't need code: pick a theme and use **Customize colours** under **Settings → Appearance**. See [Appearance and custom code](/features/appearance).
+For only changing colours you don't need code: pick a theme and use **Customize colours** under **Settings → Appearance**. See [Appearance and custom code](/docs/features/appearance).
 
 ## The zip
 

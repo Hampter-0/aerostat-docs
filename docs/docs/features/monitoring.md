@@ -73,7 +73,7 @@ Notifications say why a check failed, for example the status code, a missing key
 
 ## Groups
 
-Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/features/notifications#notify-for-the-whole-group).
+Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
 
 ## Slower than usual
 
@@ -109,5 +109,5 @@ Under Live Status the status page shows the average response time of all service
 How long check results are kept is set with `METRICS_RETENTION_DAYS` or under **Settings → Monitoring**.
 
 ::: tip Checked from the backend
-Checks run from inside the backend container. A service that works in your browser but shows as down is often blocked by a firewall, see [Troubleshooting](/reference/troubleshooting).
+Checks run from inside the backend container. A service that works in your browser but shows as down is often blocked by a firewall, see [Troubleshooting](/docs/reference/troubleshooting).
 :::

@@ -19,7 +19,7 @@ openssl rand -hex 32
 ```
 
 ::: warning Keep the key
-Keep this key with your backups. If it changes or gets lost, everyone has to set up their app again. Email codes need [email](/features/notifications#email) to be set up and work without the key.
+Keep this key with your backups. If it changes or gets lost, everyone has to set up their app again. Email codes need [email](/docs/features/notifications#email) to be set up and work without the key.
 :::
 
 Turning a method off needs your password and a code: from the app, from an email sent for it, or a recovery code. A stolen password alone can't turn it off.
@@ -32,13 +32,13 @@ Under **Profile → Sessions** you see where you are signed in, with the browser
 
 ## Sign-in block
 
-Too many failed sign-ins from one IP address block it for a while. An account that gets too many failed sign-ins blocks new IP addresses, but IPs that signed in to it in the last 90 days still get in, so nobody can lock you out by guessing your password. The limits are in [Configuration](/guide/configuration#sign-in), and `unblock` in the [command line](/reference/cli) lifts a block.
+Too many failed sign-ins from one IP address block it for a while. An account that gets too many failed sign-ins blocks new IP addresses, but IPs that signed in to it in the last 90 days still get in, so nobody can lock you out by guessing your password. The limits are in [Configuration](/docs/guide/configuration#sign-in), and `unblock` in the [command line](/docs/reference/cli) lifts a block.
 
 ## Forgot password
 
 The sign-in page shows **Forgot password?** when email is set up and the status page address is filled in under **Settings → General**. People get a link that works once, for 30 minutes, and are signed out everywhere after they choose a new password. Two-factor sign-in still applies. The answer is the same for addresses that have no account, so the page can't be used to find out who has one.
 
-Without email, an admin can set a new password on the user's page, or use `reset-password` in the [command line](/reference/cli).
+Without email, an admin can set a new password on the user's page, or use `reset-password` in the [command line](/docs/reference/cli).
 
 ## Security emails
 

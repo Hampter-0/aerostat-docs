@@ -40,7 +40,7 @@ Ping uses an unprivileged ICMP socket. Docker allows that by default, but some h
 
 ## Locked out of the panel
 
-Everything below runs from the server with the [command line](/reference/cli):
+Everything below runs from the server with the [command line](/docs/reference/cli):
 
 | Problem | Command |
 | --- | --- |
@@ -52,7 +52,7 @@ Everything below runs from the server with the [command line](/reference/cli):
 
 ## Every visitor has the same IP
 
-AeroStat sees your proxy's address instead of the visitor's. Check the [reverse proxy](/guide/reverse-proxy) setup, and the [Cloudflare part](/guide/reverse-proxy#cloudflare-in-front-of-your-proxy) when you use Cloudflare.
+AeroStat sees your proxy's address instead of the visitor's. Check the [reverse proxy](/docs/guide/reverse-proxy) setup, and the [Cloudflare part](/docs/guide/reverse-proxy#cloudflare-in-front-of-your-proxy) when you use Cloudflare.
 
 ## Passkeys stopped working
 

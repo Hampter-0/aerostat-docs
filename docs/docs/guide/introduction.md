@@ -9,13 +9,13 @@ It runs on your own server with Docker: a Rust backend, a Next.js frontend, Post
 ## Features
 
 - A public status page with daily uptime bars for the last 60 days, incidents and maintenance
-- [Checks](/features/monitoring) over HTTP(S) with status codes and keywords, TCP ports and DNS records, plus a warning before an HTTPS certificate runs out
-- [Incidents and maintenance](/features/incidents) with their real start and end time
-- [Notifications](/features/notifications) on Discord, by email and through notifications in the panel
-- [Users, roles and admins](/features/users) with fine-grained permissions and an activity log
-- [Passkeys, two-factor sign-in](/features/sign-in) and security emails
-- [Backups](/features/backups) every day and before every update, with restore from the panel
-- A [public JSON API and SVG badges](/features/api)
+- [Checks](/docs/features/monitoring) over HTTP(S) with status codes and keywords, TCP ports, DNS records, ping, Docker containers, databases, game servers and mail servers, plus a warning before an HTTPS certificate runs out
+- [Incidents and maintenance](/docs/features/incidents) with their real start and end time
+- [Notifications](/docs/features/notifications) on Discord, by email and through notifications in the panel
+- [Users, roles and admins](/docs/features/users) with fine-grained permissions and an activity log
+- [Passkeys, two-factor sign-in](/docs/features/sign-in) and security emails
+- [Backups](/docs/features/backups) every day and before every update, with restore from the panel
+- A [public JSON API and SVG badges](/docs/features/api)
 - Light and dark mode, and times in the visitor's own timezone
 - Link previews for Discord, Slack and social media that show the live status
 
@@ -36,4 +36,4 @@ It runs on your own server with Docker: a Rust backend, a Next.js frontend, Post
 
 A status page can't report an outage of the server it runs on. If AeroStat and your services share a server, a crash or network problem takes them all down at once and nobody gets a notification. Run AeroStat on another server, ideally with another provider or in another region than the services it watches. A small VPS is plenty.
 
-Ready? Go to [Installation](/guide/installation).
+Ready? Go to [Installation](/docs/guide/installation).

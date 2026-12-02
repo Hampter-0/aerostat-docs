@@ -9,10 +9,10 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 | Variable | Default | |
 | --- | --- | --- |
 | `AEROSTAT_VERSION` | `latest` | Image tag to run |
-| `AEROSTAT_BIND` | `0.0.0.0` | Address the status page listens on. `127.0.0.1` behind a [reverse proxy](/guide/reverse-proxy) |
+| `AEROSTAT_BIND` | `0.0.0.0` | Address the status page listens on. `127.0.0.1` behind a [reverse proxy](/docs/guide/reverse-proxy) |
 | `AEROSTAT_PORT` | `3000` | Port the status page listens on |
 | `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | | Required. `openssl rand -base64 32` |
-| `TRUSTED_PROXY_HOPS` | `1` | Only for proxies that add to `X-Forwarded-For`, see [TRUSTED_PROXY_HOPS](/guide/reverse-proxy#trusted-proxy-hops) |
+| `TRUSTED_PROXY_HOPS` | `1` | Only for proxies that add to `X-Forwarded-For`, see [TRUSTED_PROXY_HOPS](/docs/guide/reverse-proxy#trusted-proxy-hops) |
 | `RUST_LOG` | `info` | Backend log level |
 
 ## Database
@@ -46,7 +46,7 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 
 ## Email
 
-See [email notifications](/features/notifications#email). You can also set all of these under **Settings → Email** in the panel. Settings saved there are used instead of the ones below.
+See [email notifications](/docs/features/notifications#email). You can also set all of these under **Settings → Email** in the panel. Settings saved there are used instead of the ones below.
 
 | Variable | Default | |
 | --- | --- | --- |

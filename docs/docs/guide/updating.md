@@ -4,7 +4,7 @@
 docker compose pull && docker compose up -d
 ```
 
-This is also what **Copy update command** in the panel gives you. Database migrations run on start, and AeroStat makes a [backup](/features/backups) before it changes the database.
+This is also what **Copy update command** in the panel gives you. Database migrations run on start, and AeroStat makes a [backup](/docs/features/backups) before it changes the database.
 
 What changed in each version is in the [releases](https://github.com/Hampter-0/AeroStat/releases).
 

@@ -6,6 +6,8 @@ Upload a logo and favicon under **Settings → Appearance**. Emails use the same
 
 ## Themes
 
+![The theme gallery with a light and a dark version of every theme](/screenshots/themes.png)
+
 **Settings → Appearance → Theme** sets the colours of the status page and the panel. Pick one of the built-in themes:
 
 - **Default**, the standard AeroStat look
@@ -38,11 +40,13 @@ Tick **Hide “Powered by AeroStat”** under **Settings → Appearance → Foot
 
 ## Notices on the status page
 
-Choose which cards show at the top of the status page under **Settings → Appearance → Notices on the status page**. See [Incidents and maintenance](/features/incidents).
+Choose which cards show at the top of the status page under **Settings → Appearance → Notices on the status page**. See [Incidents and maintenance](/docs/features/incidents).
 
 ## Code themes
 
-To build your own theme, see [Making a theme](/features/making-themes).
+![Code themes with your own CSS, HTML and JavaScript](/screenshots/code-themes.png)
+
+To build your own theme, see [Making a theme](/docs/features/making-themes).
 
 The **Settings → Themes** tab holds your own code as themes you can turn on and off. Click **Create theme**, give it a name and choose where it applies: the status page, the panel or both.
 
