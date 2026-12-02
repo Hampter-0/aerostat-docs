@@ -4,11 +4,14 @@ AeroStat can tell you when something happens on Discord, Slack, your own webhook
 
 ## Discord, Slack and your own webhook
 
-Under **Settings → Notifications**, add one or more of these and pick which events to send:
+**Settings → Notifications → Integrations** shows a card for every channel. Search them or pick a category. Click **Configure webhook** on a card to set it up:
 
-- **Discord webhook URL**: in Discord, Server settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.
-- **Slack webhook URL**: create a Slack app with Incoming Webhooks turned on, add a webhook to your channel and copy its URL (`https://hooks.slack.com/services/…`).
-- **Your own webhook URL**: gets a `POST` with JSON for every event, for your own scripts or tools like n8n. See [Webhook messages](#webhook-messages) below.
+- **Discord**: in Discord, Server settings → Integrations → Webhooks → New Webhook → Copy Webhook URL.
+- **Slack**: create a Slack app with Incoming Webhooks turned on, add a webhook to your channel and copy its URL (`https://hooks.slack.com/services/…`).
+- **Your own webhook**: gets a `POST` with JSON for every event, for your own scripts or tools like n8n. See [Webhook messages](#webhook-messages) below.
+- **Email**: opens **Settings → Email**, where you set up the mail server.
+
+The switch on a card turns a channel off and on again without losing its settings. Below the cards, pick which events to send.
 
 The events you can pick:
 
@@ -60,20 +63,78 @@ const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers
 
 Anything other than a `2xx` answer counts as failed and shows up in the [delivery log](#delivery-log).
 
-## Email
+## Message templates
 
-Panel users can get the same notifications by email. Add your mail server to `.env`:
+::: v-pre
+**Settings → Notifications → Message templates** lists every message AeroStat sends, with its subject and whether it is on. Click **Edit** to change one.
 
-```ini
-SMTP_HOST=mail.example.com
-SMTP_PORT=465
-SMTP_ENCRYPTION=tls
-SMTP_USERNAME=noreply@example.com
-SMTP_PASSWORD=your-password
-SMTP_FROM_ADDRESS=noreply@example.com
+There are two kinds:
+
+- **Notifications** about services, incidents and maintenance. They have a title and text for Discord, Slack and your webhook, and their own email with a subject and a body.
+- **Account emails**: the password reset link, the sign-in code, the new sign-in email and the emails about account changes. They only have an email. The reset button and the sign-in code are always added below your text.
+
+The fields start with the built-in code, so you change what is there. Every email gets your logo (or the site name) at the top, and buttons and links in your accent colour.
+
+Write a value between double curly brackets to fill it in, or click it under **Values** to add it where your cursor is:
+
+```
+{{ service }} is down
+{{ reason }} Down since {{ since }}.
 ```
 
-Restart with `docker compose up -d`. People with the Email settings permission see the settings under **System → Email** and can send a test email there; the password is never shown.
+Every notification has `{{ site }}`, `{{ link }}` and `{{ affected }}` (the affected services). Every account email has `{{ site }}` and `{{ username }}`. The other values depend on the message. The edit page lists them.
+
+Templates use the [Jinja](https://jinja.palletsprojects.com/en/stable/templates/) syntax, so parts can show only sometimes:
+
+```
+{% if severity == "Critical" %}@here {% endif %}{{ title }}
+```
+
+### Email body
+
+Write the email body in Markdown or HTML:
+
+```markdown
+# {{ service }} is down
+
+{{ reason }}
+
+[Open the status page]({{ link }})
+```
+
+Values are made safe for HTML, so a message with `<` in it can't break the email. Notification emails also get the details, like the status and the affected services, and a button to the status page below your text.
+
+### Test, reset and turn off
+
+The preview shows the whole email, with your logo, filled in with sample values as you type. **Send test** sends the message with those sample values to your channels and to your own email. **Reset to default** brings back the built-in code.
+
+Untick **Enabled** to stop sending a message, to every channel and by email. Reset links and sign-in codes are always sent, because people need them to get in.
+
+A field you empty goes back to the built-in wording. If a template can't be filled in, for example after a typo, the built-in message is sent instead, so you never miss a notification.
+:::
+
+## Email
+
+Panel users can get the same notifications by email. Set up your mail server under **Settings → Email**: host, port, username, password, encryption, from address and from name. **Send test email** checks that it works. The password is stored encrypted and never shown again. **Disable mail** stops all email, also security emails, until you turn it back on.
+
+You can also put the mail server in `.env` instead, see [Configuration](/guide/configuration#email). Settings saved in the panel are used instead of the ones in `.env`. Empty the host in the panel to use `.env` again.
+
+### Email layout
+
+Every email goes between a header and a footer, styled by CSS. Change all three under **Settings → Email**, with a live preview. Use these values in the header and footer:
+
+::: v-pre
+| Value | Holds |
+| --- | --- |
+| `{{ site }}` | The site name |
+| `{{ logo }}` | The address of your logo, empty without one |
+| `{{ url }}` | The address of the status page |
+| `{{ year }}` | The current year |
+| `{{ accent }}` | The accent colour of your theme |
+| `{{ css }}` | The CSS, put it inside `<style>` in the header |
+:::
+
+**Reset layout to default** brings back the default layout. If the header or footer can't be filled in, emails use the default layout, so they always go out.
 
 Each user then picks their notifications on their **Profile**, and only gets the ones their roles let them see: services, incidents or maintenance. Everyone gets their own email, so addresses are never shared. Suspended users get nothing.
 

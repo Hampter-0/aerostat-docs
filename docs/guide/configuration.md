@@ -46,7 +46,7 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 
 ## Email
 
-See [email notifications](/features/notifications#email).
+See [email notifications](/features/notifications#email). You can also set all of these under **Settings → Email** in the panel. Settings saved there are used instead of the ones below.
 
 | Variable | Default | |
 | --- | --- | --- |

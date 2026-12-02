@@ -43,3 +43,5 @@ Without email, an admin can set a new password on the user's page, or use `reset
 ## Security emails
 
 When email is set up, AeroStat emails a user when their sign-in changes: password changed or reset, email address changed (sent to the old address), passkey added or removed, password sign-in turned on or off, two-factor turned on or off, new recovery codes, or two-factor reset by an admin. Each email says when it happened and from which IP address, so someone whose account is taken over finds out. Users without an email address get nothing.
+
+Users also get an email when someone signs in to their account from an IP address it has not been used from in the last 90 days, with the browser and system it was. The first sign-in of a new account sends nothing.

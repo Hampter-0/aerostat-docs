@@ -29,7 +29,7 @@ Permissions come in groups:
 | Incidents | view, create, post updates, edit, delete |
 | Maintenance | view, schedule, post updates, edit, cancel and reactivate, delete |
 | Services | view, add, edit, delete, check now, and add, edit or delete groups |
-| Settings | general, appearance, monitoring, time and region, notifications |
+| Settings | general, appearance, monitoring, Docker hosts, time and region, custom code, notifications |
 | Activity | view the activity log |
 | System | view, email settings, backups, delivery log, send again |
 | Users | view, create, edit, delete |

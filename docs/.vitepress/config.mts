@@ -39,6 +39,8 @@ export default defineConfig({
           { text: 'Monitoring', link: '/features/monitoring' },
           { text: 'Incidents and maintenance', link: '/features/incidents' },
           { text: 'Notifications', link: '/features/notifications' },
+          { text: 'Appearance and custom code', link: '/features/appearance' },
+          { text: 'Making a theme', link: '/features/making-themes' },
           { text: 'Users, roles and admins', link: '/features/users' },
           { text: 'Sign-in security', link: '/features/sign-in' },
           { text: 'Backups', link: '/features/backups' },
