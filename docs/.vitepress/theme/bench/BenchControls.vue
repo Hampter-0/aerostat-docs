@@ -3,20 +3,37 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { counts, series, state, toggle } from './store'
 
 const bar = ref<HTMLElement | null>(null)
+const top = ref(64)
 const offset = ref(0)
 let observer: ResizeObserver | null = null
+
+function stuckHeight(selector: string, needFixed: boolean) {
+  const element = document.querySelector(selector) as HTMLElement | null
+  if (!element) {
+    return 0
+  }
+  const style = getComputedStyle(element)
+  if (style.display === 'none') {
+    return 0
+  }
+  if (needFixed && style.position !== 'fixed') {
+    return 0
+  }
+  return element.offsetHeight
+}
 
 function measure() {
   if (!bar.value) {
     return
   }
-  const nav = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64
-  offset.value = nav + bar.value.offsetHeight
+  top.value = stuckHeight('.VPNav', true) + stuckHeight('.VPLocalNav', false)
+  offset.value = top.value + bar.value.offsetHeight
 }
 
 onMounted(function () {
   measure()
   observer = new ResizeObserver(measure)
+  observer.observe(document.body)
   if (bar.value) {
     observer.observe(bar.value)
   }
@@ -31,7 +48,7 @@ onBeforeUnmount(function () {
 
 <template>
   <span class="bench-offset" aria-hidden="true" :style="{ height: offset + 'px' }" />
-  <div ref="bar" class="controls">
+  <div ref="bar" class="controls" :style="{ top: top + 'px' }">
     <div class="chips" role="group" aria-label="Show or hide a tool">
       <button
         v-for="item in series"
@@ -181,10 +198,6 @@ onBeforeUnmount(function () {
 }
 
 @media (max-width: 640px) {
-  .controls {
-    top: var(--vp-nav-height);
-  }
-
   .chip {
     padding: 5px 10px;
     font-size: 12px;
