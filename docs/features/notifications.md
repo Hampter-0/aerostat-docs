@@ -11,7 +11,7 @@ AeroStat can tell you when something happens on Discord, Slack, your own webhook
 - **Your own webhook**: gets a `POST` with JSON for every event, for your own scripts or tools like n8n. See [Webhook messages](#webhook-messages) below.
 - **Email**: opens **Settings → Email**, where you set up the mail server.
 
-The switch on a card turns a channel off and on again without losing its settings. Below the cards, pick which events to send.
+The switch on a card turns a channel off and on again without losing its settings. Turning off Email stops notification emails for everyone. Account emails like reset links and sign-in codes are always sent. Below the cards, pick which events to send.
 
 The events you can pick:
 
