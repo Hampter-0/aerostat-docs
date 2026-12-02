@@ -19,15 +19,16 @@ function stuckHeight(selector: string, needFixed: boolean) {
   if (needFixed && style.position !== 'fixed') {
     return 0
   }
-  return element.offsetHeight
+  return element.getBoundingClientRect().height
 }
 
 function measure() {
   if (!bar.value) {
     return
   }
-  top.value = stuckHeight('.VPNav', true) + stuckHeight('.VPLocalNav', false)
-  offset.value = top.value + bar.value.offsetHeight
+  const header = stuckHeight('.VPNav', true) + stuckHeight('.VPLocalNav', false)
+  top.value = Math.max(0, Math.floor(header) - 2)
+  offset.value = Math.ceil(header) + bar.value.offsetHeight
 }
 
 onMounted(function () {
