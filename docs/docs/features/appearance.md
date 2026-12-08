@@ -32,7 +32,7 @@ Every theme has a light and a dark version. Visitors still choose light, dark or
 | Operational, Degraded and slow, Down, Maintenance | The status colours, also for badges and bars |
 | Minor, Major and Critical incident | The colour of an incident by its severity |
 
-It opens on the mode you are using. Switch between **Light** and **Dark** to set each mode on its own. The panel shows your changes right away, in the mode you pick. A bar at the bottom offers **Undo changes** and **Save**, and nothing is saved until you click Save. Click a link in the panel with unsaved changes and AeroStat asks if you want to leave without saving. Closing or reloading the tab asks too. Empty colours use the theme. Every theme keeps its own changes, so changing Default doesn't change Nord. **Reset all colours** removes the changes of the theme you are looking at.
+It opens on the mode you are using. Switch between **Light** and **Dark** to set each mode on its own. The panel shows your changes right away, in the mode you pick. A bar at the bottom offers **Undo changes** and **Save**, and nothing is saved until you click Save. Like every form in the panel, AeroStat asks before you go to another page or tab with unsaved changes. Empty colours use the theme. Every theme keeps its own changes, so changing Default doesn't change Nord. **Reset all colours** removes the changes of the theme you are looking at.
 
 A code theme that adds CSS can set colours too, and those win over the theme you pick. The Theme section then shows a notice with a link to turn the code theme off.
 

@@ -31,7 +31,7 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 | --- | --- | --- |
 | `SITE_NAME` | `AeroStat` | Default site name |
 | `CONTACT_URL` | | Default contact link |
-| `PRIMARY_COLOR` | `#1678c2` | Default accent colour |
+| `PRIMARY_COLOR` | `#1678c2` | Button and link colour of the Default theme. Nord and Hampternom keep their own. |
 | `UPDATE_CHECK` | `true` | Show people who can view System when a newer release is out |
 
 ## Sign-in
