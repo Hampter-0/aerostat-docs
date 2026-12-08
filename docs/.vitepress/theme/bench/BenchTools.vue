@@ -12,6 +12,9 @@ function logo(key: string) {
 const tools = [
   { key: 'stack', name: 'AeroStat', version: data.versions.aerostat, detail: 'Rust backend, Next.js frontend, Postgres 17, Redis 7' },
   { key: 'kuma', name: 'Uptime Kuma', version: data.versions.uptime_kuma, detail: 'Node.js, SQLite, the 2-slim image' },
+  { key: 'gatus', name: 'Gatus', version: data.versions.gatus, detail: 'Go, SQLite, set up in a YAML file' },
+  { key: 'kener', name: 'Kener', version: data.versions.kener, detail: 'Node.js, SQLite, Redis 7' },
+  { key: 'statping', name: 'Statping-ng', version: data.versions.statping_ng, detail: 'Go, SQLite, the newest Docker image' },
 ]
 
 function color(key: string) {
@@ -27,7 +30,7 @@ function color(key: string) {
   <div class="tools">
     <div v-for="tool in tools" :key="tool.key" class="tool">
       <span class="dot" :style="{ background: color(tool.key) }" />
-      <img :src="logo(tool.key)" alt="" class="logo" width="24" height="24" />
+      <img v-if="logo(tool.key)" :src="logo(tool.key)" alt="" class="logo" width="24" height="24" />
       <div class="text">
         <strong>{{ tool.name }}</strong>
         <span>{{ tool.detail }}</span>

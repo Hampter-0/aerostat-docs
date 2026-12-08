@@ -22,7 +22,7 @@ const questions = [
   },
   {
     question: 'Can I change how the status page looks?',
-    answer: 'Yes. Pick one of the six themes, change single colours, upload your logo, or add your own CSS, HTML and JavaScript with a code theme.',
+    answer: 'Yes. Pick one of the three themes, change single colours, upload your logo, or add your own CSS, HTML and JavaScript with a code theme.',
   },
 ]
 </script>

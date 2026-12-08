@@ -1,8 +1,9 @@
 <script setup lang="ts">
 const stats = [
-  { value: '2x', label: 'Less CPU and 28% less memory than Uptime Kuma with 1000 monitors', link: '/docs/about/benchmarks' },
+  { value: '14', label: 'Check types, from websites and DNS to databases, mail and game servers', link: '' },
+  { value: '5.5%', label: 'CPU with 1000 monitors, all of them running within 74 seconds of starting', link: '/docs/about/benchmarks' },
+  { value: '130 MB', label: 'Memory for the whole stack with 1000 monitors, database included', link: '' },
   { value: '100%', label: 'Open source under the MIT license', link: '' },
-  { value: 'Rust', label: 'Fast and memory-safe by design', link: '' },
 ]
 </script>
 
@@ -24,7 +25,7 @@ const stats = [
   margin: 0 auto;
   padding: 48px 24px 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   text-align: center;
 }
@@ -53,6 +54,12 @@ const stats = [
 
 .stat a:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {

@@ -60,7 +60,7 @@ onBeforeUnmount(function () {
         @click="toggle(item.key)"
       >
         <span class="dot" :style="{ background: item.color }" />
-        <img :src="item.logo" alt="" class="logo" width="16" height="16" />
+        <img v-if="item.logo" :src="item.logo" alt="" class="logo" width="16" height="16" />
         {{ item.label }}<span v-if="item.note" class="chip-note">{{ item.note }}</span>
       </button>
     </div>

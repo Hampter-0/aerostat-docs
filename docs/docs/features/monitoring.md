@@ -75,16 +75,20 @@ Notifications say why a check failed, for example the status code, a missing key
 
 Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
 
-## Slower than usual
+## Slow responses
 
-AeroStat warns when a service answers much slower than usual. Every minute it looks at the last checks of each service:
+Give a service a limit with **Slow above (ms)**, for example 2000. AeroStat warns when it answers slower than that. Leave the field empty for no slow warnings. Every minute it looks at the last checks of each service:
 
-- A check is **slow** when it is much slower than the usual response time of the past week (100% slower and at least 100 ms more by default), or above the service's own limit when you set one.
-- A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. It is back to normal when fewer than 3 are slow. Want a warning for every slow check? Set it to 1 of the last 1.
+- A check is **slow** when it took longer than the service's limit.
+- A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. It is back to normal when fewer than 3 are slow. Want a warning for every slow check? Set it to 1 of the last 1 under **Settings → Monitoring**.
 
-Change the percentage and the "3 of the last 5" under **Settings → Monitoring**. Per service you can set **Slow above (ms)** for a fixed limit, or turn **Warn when it answers slowly** off for a service whose speed always varies.
+You get one message on Discord, Slack, your webhook and by email, like "API responds slowly: 2400 ms, limit 2000 ms". The status page shows a notice, and the service shows **Slow** in yellow. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
 
-You get one message on Discord, Slack, your webhook and by email, the status page shows a notice, and the service shows **Slower than usual** in yellow. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
+## Private addresses
+
+Checks can reach your own network by default, like 192.168.x.x, 10.x.x.x and localhost, so you can watch services that aren't on the internet. Turn on **Block private addresses** under **Settings → Monitoring** when people you don't fully trust can add services. Checks then can't reach those addresses.
+
+Cloud metadata addresses, like 169.254.169.254, are always blocked. They hand out secret keys on most cloud servers. A check to such an address fails with "This address is blocked for checks", also when a host name or a redirect points there.
 
 ## Check log
 

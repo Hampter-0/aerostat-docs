@@ -37,6 +37,22 @@ Permissions come in groups:
 
 Most permissions need their view permission, which is ticked along. Nobody can give a role or permission they don't have themselves.
 
+AeroStat comes with ready-made roles for common jobs. Use them as they are or change them:
+
+| Role | Can |
+| --- | --- |
+| Viewer | Look at incidents, maintenance and services |
+| Editor | Post and edit incidents and maintenance |
+| Incident manager | Everything with incidents, including deleting them |
+| Maintenance planner | Everything with maintenance, including deleting it |
+| On call | Post incidents and updates, and check services now |
+| Service manager | Add, edit and delete services and groups |
+| Support | Post incidents and updates, and read the activity log |
+| Designer | Change the appearance |
+| System manager | System, backups, email, deliveries and most settings |
+| User manager | Add, edit and delete users |
+| Auditor | Read the activity log, the delivery log, users and roles |
+
 ## Suspending a user
 
 Tick **Suspended** on a user's page to stop them without deleting the account:

@@ -4,7 +4,7 @@ AeroStat is a self-hosted status page. It checks your websites, APIs, servers an
 
 It runs on your own server with Docker: a Rust backend, a Next.js frontend, Postgres and Redis. You configure it with a single `.env` file.
 
-![The AeroStat status page](/screenshots/status-page.png)
+![The AeroStat status page](/screenshots/status-page-operational.png)
 
 ## Features
 

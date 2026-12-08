@@ -26,6 +26,9 @@ export default defineConfig({
         items: [
           { text: 'Benchmarks', link: '/docs/about/benchmarks' },
           { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
+          { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
+          { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
+          { text: 'AeroStat vs Statping-ng', link: '/docs/about/compare-statping' },
         ],
       },
       { text: 'Releases', link: 'https://github.com/Hampter-0/AeroStat/releases' },
@@ -69,6 +72,12 @@ export default defineConfig({
           items: [
             { text: 'Benchmarks', link: '/docs/about/benchmarks' },
             { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
+            { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
+            { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
+            { text: 'AeroStat vs Statping-ng', link: '/docs/about/compare-statping' },
+          { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
+          { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
+          { text: 'AeroStat vs Statping-ng', link: '/docs/about/compare-statping' },
           ],
         },
       ],

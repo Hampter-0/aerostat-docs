@@ -1,6 +1,6 @@
 # Installation
 
-You only need a Linux server with Docker and the Compose plugin. Postgres and Redis come with AeroStat, so there is nothing else to install.
+You only need a Linux server with Docker and the Compose plugin, version 2.20 or newer. Check it with `docker compose version`. Postgres and Redis come with AeroStat, so there is nothing else to install.
 
 ## 1. Get the files
 

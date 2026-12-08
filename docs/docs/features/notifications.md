@@ -19,7 +19,7 @@ The events you can pick:
 
 - a service goes down (after two failed checks in a row) or comes back up, with how long it was down
 - the HTTPS certificate of a service runs out soon (off by default, since a channel is often public)
-- services answer much slower than usual, and when they are back to normal (see [Monitoring](/docs/features/monitoring#slower-than-usual))
+- services answer slower than their limit, and when they are back to normal (see [Monitoring](/docs/features/monitoring#slow-responses))
 - an incident is posted, updated or resolved (not for a past incident you add afterwards)
 - maintenance is planned, starts, ends or is cancelled
 
@@ -27,7 +27,7 @@ Set the status page address under **Settings → General**, so messages link to 
 
 ## Notify for the whole group
 
-When a whole group goes down at once, you don't want a message per service. Under **Services**, click **Edit** on a group and turn on **Notify for the whole group**. It works like a group monitor in Uptime Kuma:
+When a whole group goes down at once, you don't want a message per service. Under **Services**, click **Edit** on a group and turn on **Notify for the whole group**:
 
 - When the first service in the group goes down, you get **one message**, like "Mail is down", with the service that started it and every service in the group that was down at that moment.
 - While the group stays down, other services in it going down send **nothing**.

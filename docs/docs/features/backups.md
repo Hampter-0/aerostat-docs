@@ -33,6 +33,10 @@ services:
       - /srv/aerostat-backups:/data/backups
 ```
 
+## When a backup fails
+
+When an automatic backup or the backup before an update fails, admins get a notification and the dashboard shows a card with the error. It stays until a newer backup works, or until you click **Dismiss**. It comes back when a backup fails again.
+
 ## Restoring
 
 Admins can restore a backup under **System → Backups** with **Restore**, after entering their password. AeroStat first backs up the database as it is now, puts the chosen backup back, and then restarts the backend so newer migrations run; you sign in again afterwards. If anything fails, nothing is changed.

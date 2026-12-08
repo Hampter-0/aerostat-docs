@@ -1,42 +1,34 @@
 <script setup lang="ts">
-type Value = boolean | string
+import { computed } from 'vue'
+import { features, summary, toolNames } from '../data/compare'
+import type { Group, ToolId } from '../data/compare'
 
-interface Row {
-  label: string
-  aerostat: Value
-  kuma: Value
-}
+const props = defineProps<{ table: 'summary' | 'features', tool: ToolId }>()
 
-const props = defineProps<{ table: 'summary' | 'features' }>()
+const name = computed(function () {
+  return toolNames[props.tool]
+})
 
-const summary: Row[] = [
-  { label: 'Built for', aerostat: 'Status pages', kuma: 'Monitoring' },
-  { label: 'Language', aerostat: 'Rust and Next.js', kuma: 'Node.js and Vue' },
-  { label: 'Database', aerostat: 'Postgres, with Redis', kuma: 'SQLite or MariaDB' },
-  { label: 'Users', aerostat: 'Many, with roles', kuma: 'One account' },
-  { label: 'License', aerostat: 'MIT', kuma: 'MIT' },
-  { label: 'Price', aerostat: 'Free', kuma: 'Free' },
-  { label: 'Runs with Docker', aerostat: true, kuma: true },
-]
-
-const features: { title: string, rows: Row[] }[] = [
-  {
-    title: '',
-    rows: [
-      { label: 'Incidents with updates', aerostat: 'Timeline and history', kuma: 'One pinned message' },
-      { label: 'Themes', aerostat: 'Six themes and code themes', kuma: 'Light and dark' },
-      { label: 'Roles with permissions', aerostat: true, kuma: false },
-      { label: 'Passkeys', aerostat: true, kuma: false },
-      { label: 'Email settings per user', aerostat: true, kuma: false },
-      { label: 'Backups in the panel', aerostat: true, kuma: false },
-    ],
-  },
-]
-
-let groups = features
-if (props.table === 'summary') {
-  groups = [{ title: '', rows: summary }]
-}
+const groups = computed(function () {
+  let source: Group[] = features
+  if (props.table === 'summary') {
+    source = [{ title: '', rows: summary }]
+  }
+  return source
+    .map(function (group) {
+      const rows = group.rows
+        .filter(function (row) {
+          return row.other[props.tool] !== undefined
+        })
+        .map(function (row) {
+          return { label: row.label, cells: [row.aerostat, row.other[props.tool]] }
+        })
+      return { title: group.title, rows }
+    })
+    .filter(function (group) {
+      return group.rows.length > 0
+    })
+})
 </script>
 
 <template>
@@ -46,7 +38,7 @@ if (props.table === 'summary') {
         <tr>
           <th />
           <th>AeroStat</th>
-          <th>Uptime Kuma</th>
+          <th>{{ name }}</th>
         </tr>
       </thead>
       <tbody v-for="group in groups" :key="group.title">
@@ -55,7 +47,7 @@ if (props.table === 'summary') {
         </tr>
         <tr v-for="row in group.rows" :key="row.label">
           <th scope="row">{{ row.label }}</th>
-          <td v-for="(cell, index) in [row.aerostat, row.kuma]" :key="index">
+          <td v-for="(cell, index) in row.cells" :key="index">
             <svg v-if="cell === true" class="yes" viewBox="0 0 16 16" role="img" aria-label="Yes"><path d="m3 8.5 3.2 3.2L13 4.5" /></svg>
             <svg v-else-if="cell === false" class="no" viewBox="0 0 16 16" role="img" aria-label="No"><path d="m4 4 8 8M12 4l-8 8" /></svg>
             <template v-else>{{ cell }}</template>
