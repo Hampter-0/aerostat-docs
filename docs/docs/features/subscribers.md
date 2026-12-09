@@ -1,6 +1,6 @@
 # Subscribers
 
-Visitors can get incidents and maintenance by email, without an account. Checks themselves never email subscribers: they only hear what you post.
+Visitors can get updates from the status page by email, without an account. You pick which kinds: by default only the incidents and maintenance you post, and if you want also when a service goes down or comes back.
 
 ## Turn it on
 
@@ -13,19 +13,26 @@ Until both are set, the switch says what is missing and the status page shows no
 
 ## On the status page
 
-The header gets an **Updates by email** button. A visitor fills in their email address and picks what they want to hear about: everything, or only some groups of services. AeroStat then sends a confirmation link, which works for 7 days. Nothing is sent before they click it.
+The header gets an **Updates by email** button. A visitor fills in their email address and picks what they want to hear about: everything, or only some groups of services. AeroStat then sends a confirmation link, which works for 7 days. Nothing else is sent before they click it. Right after they confirm, they get a short email that says it worked, with what they picked.
 
-Every update email has a **Stop these emails** link at the bottom. It opens a page on the status page where one click on **Stop updates** is enough. Mail apps like Gmail also show their own unsubscribe button, which works in one click too. The confirmation email has no such link, because nothing is sent until the link in it is clicked.
+Every update email has a **Stop these emails** link at the bottom. It opens a page on the status page where one click on **Stop updates** is enough. Mail apps like Gmail also show their own unsubscribe button, which works in one click too. The confirmation email has the link too, for someone who changes their mind right away.
 
 To stop abuse, one address can't ask for a new link more than once every 5 minutes, and one IP address can sign up at most 10 times an hour.
 
 ## What they get
 
-- an incident is posted or updated
-- maintenance is planned, starts, ends or is cancelled
+Under **What they get** on the **Subscribers** page you tick which kinds of email they get:
+
+- **Services:** a service goes down, a service is back up
+- **Incidents:** new incident, incident update, incident resolved
+- **Maintenance:** planned, starts, ends, cancelled
+
+Incidents and maintenance are on by default. Down and back up are off, so a short hiccup doesn't fill their inbox. Turn them on if you want subscribers to hear about an outage before anyone posts.
+
+Down and back up emails follow the same rules as your own alerts: only after the number of failed checks you set, and one email for a group that notifies together. Subscribers get a short public version: what is down and since when. They never see the error, the check log or your own template for these alerts, and they get no reminders while something stays down.
 
 Subscribers only get the ones that touch the groups they picked. An incident or maintenance that isn't about any service goes to everyone. The emails use your [message templates](/docs/features/notifications#message-templates) and [email layout](/docs/features/notifications#email-layout).
 
 ## The list
 
-**Subscribers** shows every address, what it picked and whether it is confirmed. Search by address, or remove one. A removed subscriber can subscribe again on the status page.
+**Subscribers** shows every address, what it picked and whether it is confirmed. Search by address, or remove one. A removed subscriber can sign up again on the status page.
