@@ -133,7 +133,7 @@ Give a service a limit with **Slow above (ms)**, for example 2000. AeroStat warn
 - A check is **slow** when it took longer than the service's limit.
 - A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. It is back to normal when fewer than 3 are slow. Want a warning for every slow check? Set it to 1 of the last 1 under **Settings → Monitoring**.
 
-You get one message on Discord, Slack, your webhook and by email, like "API responds slowly: 2400 ms, limit 2000 ms". The status page shows a notice, and the service shows **Slow** in yellow. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
+You get one message on Discord, Slack, your webhook and by email, like "API responds slowly: 2400 ms, limit 2000 ms". The status page shows a **Degraded performance** notice, the service shows **Degraded performance** in yellow, and its day in the uptime bars turns yellow too. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
 
 ## Private addresses
 

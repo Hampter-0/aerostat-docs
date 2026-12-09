@@ -40,6 +40,19 @@ A code theme that adds CSS can set colours too, and those win over the theme you
 
 Tick **Hide “Powered by AeroStat”** under **Settings → Appearance → Footer** to leave out that line at the bottom of the status page.
 
+## Visitor statistics
+
+Count the visitors of the status page with Plausible, Umami, Matomo or Google Analytics. Pick the tool under **Settings → General → Visitor statistics** and fill in:
+
+| Tool | What to fill in |
+| --- | --- |
+| **Plausible** | The domain as you added it in Plausible. Add the address of your own server if you don't use plausible.io. |
+| **Umami** | The website ID (Settings → Websites → Edit) and where Umami runs, like `https://cloud.umami.is`. |
+| **Matomo** | The site ID (Administration → Websites → Manage) and where Matomo runs. |
+| **Google Analytics** | The measurement ID, like `G-XXXXXXXXXX` (Admin → Data streams). |
+
+The script only goes on the status page, never on the panel. Pick **Off** to remove it. Check whether your visitors need a cookie notice for the tool you pick. Plausible, Umami and Matomo can work without cookies.
+
 ## Notices on the status page
 
 Choose which cards show at the top of the status page under **Settings → Appearance → Notices on the status page**. See [Incidents and maintenance](/docs/features/incidents).

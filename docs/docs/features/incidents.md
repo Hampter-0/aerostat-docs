@@ -62,6 +62,6 @@ Choose which cards show under **Settings → Appearance → Notices on the statu
 
 ## Notifications
 
-Posting, updating and resolving incidents, and maintenance that is planned, starts, ends or is cancelled, can go to [Discord, Slack, your webhook and email](/docs/features/notifications). Link previews of an incident or maintenance page show its live status when you share it.
+Posting, updating and resolving incidents, and maintenance that is planned, starts, ends or is cancelled, can go to [your notification channels and email](/docs/features/notifications), and to visitors who [subscribed](/docs/features/subscribers). Link previews of an incident or maintenance page show its live status when you share it.
 
 Who can post, edit or delete incidents and maintenance is set with [roles](/docs/features/users).
