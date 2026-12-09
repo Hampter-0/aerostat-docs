@@ -61,12 +61,16 @@ const groups = computed(function () {
 <style scoped>
 .compare {
   margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
 }
 
 table {
   display: table !important;
   width: 100% !important;
   margin: 0 !important;
+  border-style: hidden;
 }
 
 th,
@@ -93,6 +97,10 @@ tbody th {
 
 tbody tr {
   background: transparent !important;
+}
+
+tbody:not(:last-child) tr:last-child > * {
+  border-bottom: 1px solid var(--vp-c-divider) !important;
 }
 
 .group th {
@@ -125,5 +133,22 @@ svg {
 
 .no {
   stroke: var(--vp-c-text-3);
+}
+
+@media (max-width: 640px) {
+  table {
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 8px 10px !important;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  thead th:not(:first-child) {
+    width: 30%;
+  }
 }
 </style>

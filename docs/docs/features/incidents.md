@@ -52,6 +52,8 @@ Planned maintenance is yellow, maintenance in progress blue. A service that is d
 
 Cancelled maintenance can be brought back.
 
+The newest update in the timeline sets the status. Posting an update or editing the newest one to **In progress** or **Completed** moves the start or end to now. Editing an older update only changes the timeline.
+
 ## Notices on the status page
 
 The top of the status page shows cards for services that are down or slow, ongoing incidents, maintenance in progress and planned maintenance. Every update on an incident or maintenance page has an info button that shows which services it covered at that moment.

@@ -123,6 +123,7 @@ const unit = computed(function () {
     </div>
     <details class="as-table">
       <summary>View this chart's data as a table</summary>
+      <div class="table-scroll">
       <table>
         <thead>
           <tr>
@@ -137,6 +138,7 @@ const unit = computed(function () {
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
   </div>
 </template>
@@ -316,8 +318,23 @@ const unit = computed(function () {
   cursor: pointer;
 }
 
+.table-scroll {
+  margin: 0 14px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+
 .as-table table {
-  margin: 0 14px 14px !important;
+  display: table !important;
+  width: 100%;
+  margin: 0 !important;
+  border-style: hidden;
+}
+
+.as-table th,
+.as-table td {
+  white-space: nowrap;
 }
 
 @media (max-width: 640px) {
