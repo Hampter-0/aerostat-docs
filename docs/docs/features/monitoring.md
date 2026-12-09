@@ -5,6 +5,8 @@ Add services under **Services → Add service** and pick a check type:
 | Type | Checks | Up when |
 | --- | --- | --- |
 | HTTP(S) | a URL, like `https://example.com/health` | it answers with one of the expected status codes (200 by default) |
+| WebSocket | a `ws://` or `wss://` address | it accepts the WebSocket handshake |
+| Heartbeat (push) | nothing, your service calls AeroStat | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
 | Ping | a host name or IP address | it answers a ping (ICMP) |
 | TCP port | a host and port, like `example.com:8080` | a connection opens. For anything without a check of its own |
@@ -19,13 +21,13 @@ Add services under **Services → Add service** and pick a check type:
 | Minecraft Bedrock | a server address, optionally with a port (19132) | it answers a Bedrock ping |
 | Source game | a server address, optionally with a port (27015) | it answers a server info query. For CS2, Rust, Garry's Mod, ARK and other Source games |
 
-The database and mail checks need no password: they speak the first few bytes of the real protocol, so a server that hangs counts as down even when its port is open. A server that answers "log in first" is up. The mail checks never send mail. Inside a Docker network a short name such as `db` works too.
+The database and mail checks need no password. They speak the first few bytes of the real protocol, so a server that hangs counts as down even when its port is open. A server that answers "log in first" is up. The mail checks never send mail. Inside a Docker network a short name such as `db` works too.
 
-Every check has a timeout of 10 seconds and runs every 30 seconds up to every 24 hours. A service is marked down after two failed checks in a row; change this under **Settings → Monitoring**.
+Checks run every 30 seconds up to every 24 hours, with a timeout of 10 seconds. A service is marked down after two failed checks in a row. Change this for all services under **Settings → Monitoring**, or per service, see [When it counts as down](#when-it-counts-as-down).
 
 ## Docker containers
 
-A Docker check asks Docker whether a container runs. AeroStat only reads; it never starts, stops or changes containers.
+A Docker check asks Docker whether a container runs. AeroStat only reads. It never starts, stops or changes containers.
 
 **Containers on the same server.** Start the read-only Docker proxy that comes with AeroStat. Add `docker` to `COMPOSE_PROFILES` in `.env`, so updates keep it running too:
 
@@ -67,9 +69,58 @@ The backend looks for the proxy at `http://docker-proxy:2375`. To use something 
 ## HTTP(S) options
 
 - **Look for a keyword.** The page must contain a word (like `Welcome`), or must not contain one (like `Error`). Upper and lower case don't matter, and only the first 2 MB of a page is searched.
+- **Check a value in a JSON answer.** Enter a path like `status`, `data.status` or `checks[0].state` under **JSON value**, and what it must be under **Must be**, like `ok`. Strings compare without quotes, and `true`, `3` or `null` as written. Leave **Must be** empty and the path only has to be there. An answer that isn't JSON fails the check.
 - **Warn before the certificate runs out.** For `https://` addresses AeroStat reads the certificate every few hours and sends one notification when it expires within the chosen number of days (14 by default, empty turns it off). A certificate that has already run out fails the check itself.
 
 Notifications say why a check failed, for example the status code, a missing keyword, a refused connection or a DNS record with another value.
+
+### Request
+
+Open **Request** in the service form to change how an HTTP check asks. WebSocket checks have the same options, apart from the method, the body and redirects.
+
+- **Method.** GET by default. HEAD, POST, PUT, PATCH, DELETE and OPTIONS work too.
+- **Headers.** One per line, as `Name: value`, like `X-Api-Key: abc123`.
+- **Body.** For POST, PUT and PATCH. A body that looks like JSON is sent as JSON, unless a `Content-Type` header says otherwise.
+- **Sign-in.** Basic with a username and password, or a bearer token. The password or token is stored encrypted and never shown again. Leave it empty when you save to keep the saved one.
+- **Ignore certificate errors.** For self-signed certificates. The check still fails when nothing answers.
+- **Follow redirects.** 10 by default. With 0 the redirect itself is the answer, so you can expect a `301` or `302`.
+- **Proxy.** The check goes through an `http://`, `https://` or `socks5://` proxy. A username and password can go in the address, like `http://user:pass@proxy.local:3128`.
+- **Client certificate.** For servers that ask for one (mTLS). Paste the certificate and its private key in PEM. The key is stored encrypted. Emptying the certificate removes the key too.
+
+Passwords, tokens and keys need `SECRET_KEY`, which a normal install sets up by itself. If `SECRET_KEY` changes, enter them again.
+
+## When it counts as down
+
+Open **When it counts as down** in the service form:
+
+- **Timeout.** How long a check may take, between 1 and 60 seconds.
+- **Down after.** How many failed checks in a row before the service counts as down and you get a message. Empty uses the setting under **Settings → Monitoring**.
+- **Retry every.** After a failed check, check again this soon until it counts as down. With a check every 5 minutes, down after 3 checks and a retry every 30 seconds, you hear within about 6 minutes instead of 15.
+- **Upside down.** Down when it answers, up when it doesn't. For a port or page that must stay closed.
+
+## Pausing
+
+Click **Pause** at the top of a service's page to stop checking it, for example while you move a server. While it is paused there are no checks and no messages, the status page shows it as **Paused** in grey, and the paused time doesn't count against its uptime. **Resume** checks it again within a few seconds.
+
+## Heartbeat checks
+
+Some things can't be checked from outside, like a backup script, a cron job or a server behind a firewall. A heartbeat check turns it around: the job calls AeroStat when it ran, and AeroStat warns when the calls stop.
+
+1. Add a service with the type **Heartbeat (push)** and set **Expect a heartbeat every** to how often the job runs.
+2. Open the service. Its page shows the **Push URL**, with lines to copy for curl and cron.
+3. Call the URL at the end of your job:
+
+```bash
+curl -fsS https://status.example.com/api/push/<token>
+```
+
+The service goes down when no call arrives within the interval, plus a tenth of it for slack (at least 10 seconds). A new or resumed heartbeat check gets a full interval before that.
+
+- Report a problem yourself with `?status=down&msg=Backup%20failed`. The message shows in the check log and in notifications.
+- Add `ping=123` to show a response time in milliseconds.
+- GET and POST both work. Calls less than 5 seconds apart count once.
+
+Anyone with the URL can send heartbeats, so keep it private, like a password.
 
 ## Groups
 
@@ -94,11 +145,15 @@ Cloud metadata addresses, like 169.254.169.254, are always blocked. They hand ou
 
 Every service page in the panel lists its latest checks. A failed check shows why, and **Details** shows what came back: the status line, useful headers and the start of the page, or the technical error. Details are kept for a week and only shown in the panel.
 
-**Test now** runs the check right away and shows the whole result, without saving it or sending a notification. Handy while you set up a check.
+**Test now** runs the check right away and shows the whole result, without saving it or sending a notification. Handy while you set up a check. Heartbeat checks have no Test now, since they wait for your job.
+
+## Late checks
+
+When a service hasn't been checked for three times its interval, plus two minutes, the status page shows a **Late checks** notice. Then the status may be out of date, for example because the backend stopped. Paused services never count as late. Hide the notice under **Settings → Appearance → Notices on the status page**.
 
 ## Uptime bars
 
-The status page shows a bar per day for the last 60 days. A day with an incident, maintenance or downtime gets its own colour and icon; a critical incident counts as downtime. Downtime during maintenance shows as maintenance, in blue. Hover a day to see what happened and that day's average response time, or click it to open the incident or maintenance.
+The status page shows a bar per day for the last 60 days. A day with an incident, maintenance or downtime gets its own colour and icon. A critical incident counts as downtime. Downtime during maintenance shows as maintenance, in blue. Hover a day to see what happened and that day's average response time, or click it to open the incident or maintenance.
 
 Next to each service's status you see the response time of its last check. Response times only count checks that were up.
 

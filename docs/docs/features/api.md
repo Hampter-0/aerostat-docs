@@ -18,7 +18,7 @@ Every AeroStat site has a small public API, so other sites and tools can show yo
 }
 ```
 
-`status` is one of `operational`, `degraded` (an incident is ongoing), `outage` (a service is down), `maintenance` or `no_services`. A service is `online`, `offline` or `pending` (not checked yet). `slow` is true while it answers much slower than usual. Each incident and maintenance lists the ids of the `services` it affects. Check URLs are never included.
+`status` is one of `operational`, `degraded` (an incident is ongoing), `outage` (a service is down), `maintenance` or `no_services`. A service is `online`, `offline`, `pending` (not checked yet) or `paused`. `slow` is true while it answers much slower than usual. Each incident and maintenance lists the ids of the `services` it affects. Check URLs are never included.
 
 ## One service
 
