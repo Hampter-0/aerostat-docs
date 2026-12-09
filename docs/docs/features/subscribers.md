@@ -15,7 +15,7 @@ Until both are set, the switch says what is missing and the status page shows no
 
 The header gets an **Updates by email** button. A visitor fills in their email address and picks what they want to hear about: everything, or only some groups of services. AeroStat then sends a confirmation link, which works for 7 days. Nothing is sent before they click it.
 
-Every email has an unsubscribe link at the bottom. It opens a page on the status page where one click is enough.
+Every update email has a **Stop these emails** link at the bottom. It opens a page on the status page where one click on **Stop updates** is enough. Mail apps like Gmail also show their own unsubscribe button, which works in one click too. The confirmation email has no such link, because nothing is sent until the link in it is clicked.
 
 To stop abuse, one address can't ask for a new link more than once every 5 minutes, and one IP address can sign up at most 10 times an hour.
 
