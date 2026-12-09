@@ -10,7 +10,7 @@ Admin is a switch on the user's page, not a role. Only an admin can make someone
 
 ## Owner
 
-Accounts made with [`create-admin`](/docs/reference/cli) are admins and the owner of the install. The owner is protected:
+The account made in the setup, and accounts made with [`create-admin`](/docs/reference/cli), are admins and the owner of the install. The owner is protected:
 
 - Nobody else can change or delete the owner's account.
 - Only the owner can change, suspend or delete another admin, take admin away from someone, or reset their password, email or two-factor.

@@ -12,7 +12,7 @@ Someone with a passkey can turn password sign-in off on their profile. Signing i
 
 Panel users can ask for a code after their password under **Profile → Two-factor sign-in**: from an authenticator app (1Password, Bitwarden, Google Authenticator, Aegis and so on) or by email. Turning on the first method gives 10 recovery codes, each one works once when the app or email is out of reach.
 
-The authenticator app needs `SECRET_KEY` in `.env`, which encrypts the app secrets in the database:
+The authenticator app needs `SECRET_KEY`, which encrypts the app secrets in the database. Since 0.36.0 it is made on the first start. Installed earlier without one? Add it to `.env`:
 
 ```bash
 openssl rand -hex 32

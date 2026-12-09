@@ -4,7 +4,31 @@ Put AeroStat behind a reverse proxy for HTTPS. Set `AEROSTAT_BIND=127.0.0.1` in 
 
 The proxy has to pass the original host, protocol and client IP. The sign-in cookie is marked `Secure` when `X-Forwarded-Proto` is `https`, and the client IP is used to block repeated failed sign-ins.
 
-## Caddy
+## Caddy from the compose file
+
+The easiest way. The compose file comes with Caddy, which gets a free certificate and renews it. Point the DNS of your domain to the server, open ports 80 and 443, and set this in `.env`:
+
+```ini
+AEROSTAT_DOMAIN=status.example.com
+AEROSTAT_BIND=127.0.0.1
+COMPOSE_PROFILES=postgres,caddy
+```
+
+Then run `docker compose up -d`. Set the status page address to `https://status.example.com` under **Settings → General** if you didn't do it in the setup.
+
+## Cloudflare Tunnel
+
+No open ports at all: AeroStat connects out to Cloudflare. In the Cloudflare dashboard go to **Zero Trust → Networks → Tunnels**, create a tunnel, add a public hostname with the service `http://frontend:3000` and copy the token. Then set this in `.env` and run `docker compose up -d`:
+
+```ini
+CLOUDFLARE_TUNNEL_TOKEN=your-token
+AEROSTAT_BIND=127.0.0.1
+COMPOSE_PROFILES=postgres,tunnel
+```
+
+The tunnel passes the visitor's IP, so there is nothing else to set.
+
+## Your own Caddy
 
 Caddy does all of this by default, HTTPS certificate included:
 
@@ -91,6 +115,12 @@ status.example.com {
 ```
 
 Check it under **Profile → Sessions**: your own IP should show there, not a Cloudflare address like `172.68.x.x` or `162.158.x.x`.
+
+## Trusted proxies
+
+Instead of changing your proxy, you can tell AeroStat which proxies to believe under **Settings → General → Reverse proxy**. Add their IP addresses or ranges, one per line, or click **Add Cloudflare ranges**. AeroStat then takes the visitor's IP from `X-Forwarded-For`, skipping the proxies on the list from the right. The same card shows **Your IP as AeroStat sees it**, so you can check the result right away.
+
+When the list is empty, AeroStat trusts a proxy on a private address, like before. Only an admin can change the list.
 
 ::: warning Upload limit
 Cloudflare's free plan accepts uploads up to 100 MB. Upload bigger backups straight to the server instead.

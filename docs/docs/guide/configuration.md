@@ -11,18 +11,20 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 | `AEROSTAT_VERSION` | `latest` | Image tag to run |
 | `AEROSTAT_BIND` | `0.0.0.0` | Address the status page listens on. `127.0.0.1` behind a [reverse proxy](/docs/guide/reverse-proxy) |
 | `AEROSTAT_PORT` | `3000` | Port the status page listens on |
-| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | | Required. `openssl rand -base64 32` |
-| `TRUSTED_PROXY_HOPS` | `1` | Only for proxies that add to `X-Forwarded-For`, see [TRUSTED_PROXY_HOPS](/docs/guide/reverse-proxy#trusted-proxy-hops) |
+| `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | Made on the first start | Encrypts form data in the panel. Set it only to use your own: `openssl rand -base64 32` |
+| `TRUSTED_PROXY_HOPS` | `1` | Only for proxies that add to `X-Forwarded-For`, see [TRUSTED_PROXY_HOPS](/docs/guide/reverse-proxy#trusted-proxy-hops). Not used when there are [trusted proxies](/docs/guide/reverse-proxy#trusted-proxies) in the panel |
+| `AEROSTAT_DOMAIN` | | Your domain, for the Caddy that comes with the compose file. See [Reverse proxy](/docs/guide/reverse-proxy#caddy-from-the-compose-file) |
+| `CLOUDFLARE_TUNNEL_TOKEN` | | The token of a Cloudflare Tunnel. See [Cloudflare Tunnel](/docs/guide/reverse-proxy#cloudflare-tunnel) |
 | `RUST_LOG` | `info` | Backend log level |
 
 ## Database
 
 | Variable | Default | |
 | --- | --- | --- |
-| `COMPOSE_PROFILES` | `postgres` | Extra parts to start: `postgres` for the Postgres that comes with AeroStat, `docker` for the read-only Docker proxy. Comma separated, like `postgres,docker`. Leave out `postgres` when you use your own |
+| `COMPOSE_PROFILES` | `postgres` | Extra parts to start: `postgres` for the Postgres that comes with AeroStat, `docker` for the read-only Docker proxy, `caddy` for HTTPS and `tunnel` for a Cloudflare Tunnel. Comma separated, like `postgres,docker`. Leave out `postgres` when you use your own |
 | `DOCKER_HOST` | `http://docker-proxy:2375` | Where Docker container checks ask which containers run |
-| `DATABASE_URL` | | Required. Postgres connection string |
-| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `aerostat`, `change_me`, `aerostat` | The Postgres that comes with AeroStat only |
+| `DATABASE_URL` | Made on the first start | Postgres connection string. Set it for your own Postgres |
+| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `aerostat`, random, `aerostat` | The Postgres that comes with AeroStat only. The password is made on the first start when empty |
 | `METRICS_RETENTION_DAYS` | `60` | Days of check results to keep |
 
 ## Site defaults
@@ -38,7 +40,7 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 
 | Variable | Default | |
 | --- | --- | --- |
-| `SECRET_KEY` | | Encrypts authenticator app secrets. `openssl rand -hex 32`. Without it only email codes work |
+| `SECRET_KEY` | Made on the first start | Encrypts authenticator app secrets. Set it only to use your own: `openssl rand -hex 32` |
 | `SESSION_DAYS` | `30` | How long a panel sign-in lasts (max 365) |
 | `LOGIN_MAX_FAILURES_PER_IP` | `10` | Failed sign-ins from one IP before a block. IPv6 addresses count per /64 block, since one connection gets a whole block |
 | `LOGIN_MAX_FAILURES_PER_ACCOUNT` | `30` | Failed sign-ins on one account before new IPs are blocked; IPs that signed in to it in the last 90 days still get in |

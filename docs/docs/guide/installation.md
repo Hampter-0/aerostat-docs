@@ -12,42 +12,31 @@ curl -O https://raw.githubusercontent.com/Hampter-0/AeroStat/main/deploy/docker-
 curl -o .env https://raw.githubusercontent.com/Hampter-0/AeroStat/main/deploy/.env.example
 ```
 
-## 2. Fill in .env
+## 2. Start it
 
-Open `.env`, for example with `nano .env`, and fill in these three:
-
-**`NEXT_SERVER_ACTIONS_ENCRYPTION_KEY`** is required. Make a random key and paste it after the `=`:
-
-```bash
-openssl rand -base64 32
-```
-
-**The database password.** `change_me` is the password of the Postgres that comes with AeroStat. Replace it with a long random password in both places, `DB_PASSWORD` and `DATABASE_URL`:
-
-```ini
-DB_PASSWORD=your-long-password
-DATABASE_URL=postgres://aerostat:your-long-password@postgres:5432/aerostat
-```
-
-**`SECRET_KEY`** is needed for two-factor sign-in with an authenticator app. Make one and paste it after the `=`:
-
-```bash
-openssl rand -hex 32
-```
-
-All other settings can stay as they are. They are explained on [Configuration](/docs/guide/configuration).
-
-::: tip Keep your .env safe
-Keep a copy of `.env` next to your [backups](/docs/features/backups). Without the same `SECRET_KEY`, everyone has to set up their authenticator app again.
-:::
-
-## 3. Start it
-
-Docker downloads the images the first time. `COMPOSE_PROFILES=postgres` in `.env` makes it start the Postgres that comes with AeroStat too.
+Docker downloads the images the first time. On the first start AeroStat makes a random database password and its keys, so there is nothing to fill in.
 
 ```bash
 docker compose up -d
 ```
+
+## 3. Set it up in the browser
+
+Open `http://your-server:3000/manage`. The setup asks for a one-time code, so nobody else can claim your fresh install. AeroStat prints it in a Welcome box in its logs:
+
+```bash
+docker compose logs backend
+```
+
+Then create your account and give the status page a name, an address, a timezone, a logo and a theme. Email, alerts in Discord or Slack and a first service are optional. Skip them and set them up later under **Settings**.
+
+Port 3000 taken already? Set `AEROSTAT_PORT` in `.env` to a free port and run `docker compose up -d` again. The backend, Redis and Postgres don't use any ports on the server.
+
+Next, add [HTTPS](/docs/guide/reverse-proxy). The compose file comes with Caddy for that, so it takes two lines in `.env`.
+
+::: tip Keep the secrets safe
+The password and keys live in the `secrets` volume. Keep a copy next to your [backups](/docs/features/backups): without the same `SECRET_KEY`, everyone has to set up their authenticator app again. Show them with `docker compose run --rm --entrypoint cat init /secrets/aerostat.env`.
+:::
 
 ::: tip Checking Docker containers
 To check containers on this server, also start the read-only Docker proxy. Set this in `.env` and run `docker compose up -d` again:
@@ -59,19 +48,13 @@ COMPOSE_PROFILES=postgres,docker
 Using your own Postgres? Then it's just `COMPOSE_PROFILES=docker`. See [Docker containers](/docs/features/monitoring#docker-containers).
 :::
 
-## 4. Create your admin account
-
-It asks for a password twice:
+::: details Setting up without the browser
+Create the owner account on the command line instead. It asks for a password twice:
 
 ```bash
 docker compose exec -it backend aerostat create-admin --username admin
 ```
-
-The status page is now on `http://your-server:3000` and the panel on `http://your-server:3000/manage`. Sign in and add your services under **Services**.
-
-Port 3000 taken already? Set `AEROSTAT_PORT` in `.env` to a free port and run step 3 again. The backend, Redis and Postgres don't use any ports on the server.
-
-Next, put it [behind a reverse proxy](/docs/guide/reverse-proxy) for HTTPS.
+:::
 
 ## Using your own Postgres
 

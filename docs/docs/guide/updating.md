@@ -16,6 +16,16 @@ Using the Docker proxy? Put `docker` in `COMPOSE_PROFILES` in your `.env`, like 
 Add `COMPOSE_PROFILES=postgres` to your `.env` when you use the Postgres that comes with AeroStat. Without it, `docker compose pull` skips the Postgres image, so it never gets updates. With your own Postgres you don't need it.
 :::
 
+::: warning Installed before 0.36.0?
+Older `.env.example` files set the database password to `change_me`. **System → Health** warns when AeroStat still uses it. Your install keeps working, but pick a new password. Change it in Postgres first, then in `.env`:
+
+```bash
+docker compose exec postgres psql -U aerostat -c "ALTER USER aerostat PASSWORD 'a-new-long-password'"
+```
+
+Then set the same password in `DB_PASSWORD` in `.env`, and in `DATABASE_URL` if you have that line. Run `docker compose up -d`. With the newest compose file AeroStat also saves it in the `secrets` volume, so later you can remove `DB_PASSWORD` from `.env` and it keeps working.
+:::
+
 ## Pin a version
 
 `AEROSTAT_VERSION` in `.env` picks the image tag. `latest` follows every release; set a version like `0.27.0` to stay on it until you change it.
