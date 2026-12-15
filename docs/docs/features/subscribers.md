@@ -29,6 +29,8 @@ Under **What they get** on the **Subscribers** page you tick which kinds of emai
 
 Incidents and maintenance are on by default. Down and back up are off, so a short hiccup doesn't fill their inbox. Turn them on if you want subscribers to hear about an outage before anyone posts.
 
+The confirmation email, the "updates are on" email and the emails about choices are [message templates](/docs/features/notifications#message-templates) too, so you can change their wording. Every email except the confirmation has a link to stop.
+
 Down and back up emails follow the same rules as your own alerts: only after the number of failed checks you set, and one email for a group that notifies together. Subscribers get a short public version: what is down and since when. They never see the error, the check log or your own template for these alerts, and they get no reminders while something stays down.
 
 Subscribers only get the ones that touch the groups they picked. An incident or maintenance that isn't about any service goes to everyone. The emails use your [message templates](/docs/features/notifications#message-templates) and [email layout](/docs/features/notifications#email-layout).

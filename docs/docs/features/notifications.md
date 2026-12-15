@@ -4,7 +4,7 @@ AeroStat can tell you when something happens on Discord, Slack, Microsoft Teams,
 
 ## Channels
 
-![The integrations for Discord, Slack, your own webhook and email](/screenshots/integrations.png)
+![The integrations for every channel](/screenshots/integrations.png)
 
 **Settings → Notifications → Integrations** shows a card for every channel. Search them or pick a category. Click **Configure webhook** on a card to set it up:
 
@@ -37,7 +37,7 @@ The events you can pick:
 - an incident is posted, updated or resolved (not for a past incident you add afterwards)
 - maintenance is planned, starts, ends or is cancelled
 
-Set the status page address under **Settings → General**, so messages link to the incident or maintenance. **Send test message** sends a sample to every channel that is on. Saved URLs and the webhook secret are never shown in full again.
+Set the status page address under **Settings → General**, so messages link to the incident or maintenance. **Send test message** sends a sample to every channel that is on, and a test email to you when email is set up. Saved URLs and the webhook secret are never shown in full again.
 
 ## Notify for the whole group
 

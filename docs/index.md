@@ -52,7 +52,7 @@ features:
     linkText: Post your first incident
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
     title: Notifications
-    details: Discord, Slack, your own webhook and email when a service goes down or comes back. One message per group if you like, with your own wording.
+    details: Discord, Slack, Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, webhooks and email when a service goes down or comes back. One message per group if you like, with your own wording.
     link: /docs/features/notifications
     linkText: Set up notifications
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'

@@ -126,14 +126,28 @@ Anyone with the URL can send heartbeats, so keep it private, like a password.
 
 Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
 
+Each group has two more switches:
+
+- **Open by default** shows its services on the status page right away. Closed groups show only their name and status until a visitor clicks them. A new install opens the first group.
+- **Show on status page** hides the whole group from visitors when you turn it off. It keeps being checked and still sends your own alerts.
+
+## On the status page
+
+Open **Status page** on a service to choose how visitors see it:
+
+- **Show on status page**: turn it off to check a service for yourself only. It is left out of the status page, the public API, badges and subscriber emails. You still get your own alerts.
+- **Description**: a short line under the name, like "Payments and invoices". Up to 500 characters.
+- **Link**: makes the name a link, for example to the website itself. It opens in a new tab.
+
 ## Slow responses
 
-Give a service a limit with **Slow above (ms)**, for example 2000. AeroStat warns when it answers slower than that. Leave the field empty for no slow warnings. Every minute it looks at the last checks of each service:
+Give a service a limit with **Slow above (ms)**, for example 2000. AeroStat warns when it answers slower than that. Leave the field empty for no slow warnings. It looks at the last checks of a service right after every check:
 
 - A check is **slow** when it took longer than the service's limit.
-- A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. It is back to normal when fewer than 3 are slow. Want a warning for every slow check? Set it to 1 of the last 1 under **Settings → Monitoring**.
+- A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. Want a warning for every slow check? Set it to 1 of the last 1 under **Settings → Monitoring**.
+- It is **back to normal** after 2 checks in a row below the limit.
 
-You get one message on Discord, Slack, your webhook and by email, like "API responds slowly: 2400 ms, limit 2000 ms". The status page shows a **Degraded performance** notice, the service shows **Degraded performance** in yellow, and its day in the uptime bars turns yellow too. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
+You get one message on every channel that is on, like "API: degraded performance" with "API responds slowly: 2400 ms, limit 2000 ms". The status page shows a **Degraded performance** notice that links to the slow service, the service shows **Degraded performance** in yellow, and its day in the uptime bars turns yellow too. Services that turn slow at the same moment share one message, named by their group or **All**. A second message follows when they are back to normal. Pick per person where you get it under **Profile → Notifications** (Response times rise), and see how it looks with **Send test** under **Settings → Notifications**.
 
 ## Private addresses
 
@@ -143,9 +157,9 @@ Cloud metadata addresses, like 169.254.169.254, are always blocked. They hand ou
 
 ## Check log
 
-Every service page in the panel lists its latest checks. A failed check shows why, and **Details** shows what came back: the status line, useful headers and the start of the page, or the technical error. Details are kept for a week and only shown in the panel.
+**System → Check log** lists every check of every service, newest first. Filter on down or up checks, one service, a date range, or search for an error. A failed check shows why, and the **i** button shows what came back: the status line, useful headers and the start of the page, or the technical error. Checks are kept as long as your history setting under **Settings → Monitoring**. The details are only shown in the panel.
 
-**Test now** runs the check right away and shows the whole result, without saving it or sending a notification. Handy while you set up a check. Heartbeat checks have no Test now, since they wait for your job.
+**Test now** on a service page runs the check right away and shows the result in a message. The result is saved in the check log like any other check and counts for alerts. A paused service isn't saved. **Open the check log** on the service page shows only that service. Heartbeat checks have no Test now, since they wait for your job.
 
 ## Late checks
 

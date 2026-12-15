@@ -17,10 +17,6 @@ Only what AeroStat has is listed. Where both have it, both get a check mark.
 
 <CompareTable table="features" tool="kener" />
 
-## Resources
-
-With 1000 monitors that check every minute, AeroStat uses 5.5% of one CPU core and 130 MB of memory, with Postgres and Redis counted in. Kener uses about two full cores (207%) and 249 MB, and can't keep up with every check. See the [benchmarks](/docs/about/benchmarks).
-
 ## Which should you choose?
 
 ::: info Stay on Kener

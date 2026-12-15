@@ -17,10 +17,6 @@ Only what AeroStat has is listed. Where both have it, both get a check mark.
 
 <CompareTable table="features" tool="statping" />
 
-## Resources
-
-With 1000 monitors that check every minute, AeroStat uses 5.5% of one CPU core and Statping-ng 11.3%. Statping-ng uses less memory, 27 MB against 130 MB for AeroStat with Postgres and Redis counted in. See the [benchmarks](/docs/about/benchmarks).
-
 ## Which should you choose?
 
 ::: info Stay on Statping-ng

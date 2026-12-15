@@ -17,10 +17,6 @@ Only what AeroStat has is listed. Where both have it, both get a check mark.
 
 <CompareTable table="features" tool="kuma" />
 
-## Resources
-
-With 1000 monitors that check every minute, AeroStat uses 5.5% of one CPU core and 130 MB of memory, with Postgres and Redis counted in. Uptime Kuma uses 11.7% and 186 MB. AeroStat also has every monitor running within a minute, where Uptime Kuma takes 11 minutes for 1000. See the [benchmarks](/docs/about/benchmarks).
-
 ## Which should you choose?
 
 ::: info Stay on Uptime Kuma

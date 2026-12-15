@@ -74,3 +74,21 @@ if (service.status === 'offline') {
 ```
 
 `service` picks one service by its id, and `label` replaces the text on the left.
+
+`type` picks what the badge shows:
+
+| Type | Shows |
+| --- | --- |
+| `status` | Up, down, degraded or maintenance. The default. |
+| `uptime` | The uptime of a service, like 99.98%. Add `period=1d`, `7d` or `30d`, 30 days by default. |
+| `response` | The average response time over the last day. |
+| `cert` | How many days are left on the HTTPS certificate. |
+
+`style` picks the look: `flat` (the default), `flat-square`, `plastic` or `for-the-badge`. Colours go from green to red, so 99.9% uptime is green and 95% is red.
+
+```markdown
+![Uptime](https://status.example.com/api/badge?service=website&type=uptime&period=7d)
+![Response](https://status.example.com/api/badge?service=api&type=response&style=for-the-badge)
+```
+
+The **Badge** card on a service page in the panel builds the link for you. Services that are hidden from the status page have no badge.

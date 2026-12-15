@@ -4,6 +4,12 @@
 
 Upload a logo and favicon under **Settings → Appearance**. Emails use the same logo, and the accent colour of the theme for their buttons. A logo in SVG shows on the site, but emails show the site name instead, because most mail apps don't show SVG.
 
+## Header
+
+**Settings → Appearance → Header** changes the top of the status page.
+
+**Replace the default header** swaps the top bar for the header HTML of your [code theme](#code-themes). Put `{{ subscribe_button }}` where the **Updates by email** button should go. Without header HTML in a code theme, the default header stays. With this, you can build your own banner with a logo, an image and your own CSS.
+
 ## Themes
 
 ![The theme gallery with a light and a dark version of every theme](/screenshots/themes.png)

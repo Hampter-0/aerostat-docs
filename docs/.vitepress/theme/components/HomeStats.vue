@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const stats = [
   { value: '14', label: 'Check types, from websites and DNS to databases, mail and game servers', link: '' },
-  { value: '5.5%', label: 'CPU with 1000 monitors, all of them running within 74 seconds of starting', link: '/docs/about/benchmarks' },
-  { value: '130 MB', label: 'Memory for the whole stack with 1000 monitors, database included', link: '' },
+  { value: '1 core', label: 'And 1 GB of memory run the whole stack, Postgres and Redis included', link: '/docs/guide/installation#system-requirements' },
+  { value: 'amd64 + arm64', label: 'One Docker command on any Linux server', link: '' },
   { value: '100%', label: 'Open source under the MIT license', link: '' },
 ]
 </script>
@@ -13,7 +13,7 @@ const stats = [
       <strong>{{ stat.value }}</strong>
       <span>
         {{ stat.label }}
-        <template v-if="stat.link"> - <a :href="stat.link">see the benchmarks</a></template>
+        <template v-if="stat.link"> - <a :href="stat.link">system requirements</a></template>
       </span>
     </div>
   </section>

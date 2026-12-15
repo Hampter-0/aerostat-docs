@@ -2,6 +2,10 @@
 
 You only need a Linux server with Docker and the Compose plugin, version 2.20 or newer. Check it with `docker compose version`. Postgres and Redis come with AeroStat, so there is nothing else to install.
 
+## System requirements
+
+One CPU core, 1 GB of memory and 2 GB of free disk space, on amd64 or arm64. That is enough for hundreds of services that are checked every minute. Backups and a long history take more disk space.
+
 ## 1. Get the files
 
 Make a folder and download the compose file and the example settings:

@@ -17,10 +17,6 @@ Only what AeroStat has is listed. Where both have it, both get a check mark.
 
 <CompareTable table="features" tool="gatus" />
 
-## Resources
-
-Gatus is lighter. With 1000 monitors that check every minute, it uses 3.3% of one CPU core and 86 MB of memory. AeroStat uses 5.5% and 130 MB, with Postgres, Redis and the web panel counted in. See the [benchmarks](/docs/about/benchmarks).
-
 ## Which should you choose?
 
 ::: info Stay on Gatus

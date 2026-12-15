@@ -2,6 +2,15 @@
 
 Everyone who signs in to the panel has a user account. What they can do comes from three things: whether they are an admin, their roles, and extra permissions on their own account.
 
+## Inviting someone
+
+Click **Invite user** on the **Users** page and fill in their email, roles and permissions, the same as for a new user. They pick their own username and password.
+
+- With email set up, AeroStat sends them the link. The email is a [message template](/docs/features/notifications#message-templates) you can change.
+- Without email, copy the link from the page and send it yourself.
+
+A link works once and runs out after 7 days. **Open invites** on the Users page lists the ones nobody used yet. **Withdraw** cancels one. Inviting the same address again replaces the old link. You get an email when someone accepts your invite.
+
 ## Admins
 
 An admin has full access to everything in the panel, including users, roles and settings, and gets a crown in the users list. Roles don't matter for an admin.

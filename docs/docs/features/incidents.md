@@ -54,6 +54,30 @@ Cancelled maintenance can be brought back.
 
 The newest update in the timeline sets the status. Posting an update or editing the newest one to **In progress** or **Completed** moves the start or end to now. Editing an older update only changes the timeline.
 
+### Recurring maintenance
+
+Pick how often it comes back under **Repeats**:
+
+- **Every week**: the same day and time as the start, every week.
+- **Every month**: the same day of the month. In a shorter month it moves to the last day, so the 31st becomes the 30th or the 28th.
+- **Cron schedule**: when each window starts, in five parts: minute, hour, day of month, month and day of week. `0 3 * * 0` is 03:00 every Sunday, `30 2 1 * *` is 02:30 on the first of each month.
+
+Pick the timezone the times are in. A window at 02:00 stays at 02:00 when the clocks change. Each window lasts as long as the first one.
+
+When a window ends, AeroStat plans the next one with the same title, description and services, and sends the usual "maintenance planned" message. Visitors see the next window on the status page. The repeat moves to the new window, so edit or cancel that one to change or stop the series. Windows missed while the server was off are skipped.
+
+### Team calendar
+
+Turn on **Calendar** under **Settings → Notifications → Integrations** to get one calendar address. Add it once in Google Calendar, Outlook or Apple Calendar, and planned maintenance shows up there by itself. New, changed and cancelled windows follow. Calendar apps check for changes on their own schedule. Google can take up to a day.
+
+Services hidden from the status page are left out, and so is maintenance that only touches hidden services. Turn on **Show hidden services** in the Calendar dialog to put them in.
+
+The address contains a secret part, so only share it with your team. **New address** makes the old one stop working right away. Turning the card off does the same.
+
+## Team call
+
+Open an incident in the panel to get the team together. **Team call** takes a link from Zoom, Teams or Google Meet, or makes a Jitsi call with **Start a Jitsi call**. Everyone who can see the incident in the panel gets a **Join call** button. Visitors never see the link. Remove it when you're done.
+
 ## Notices on the status page
 
 The top of the status page shows cards for services that are down or slow, ongoing incidents, maintenance in progress and planned maintenance. Every update on an incident or maintenance page has an info button that shows which services it covered at that moment.

@@ -55,9 +55,22 @@
     background-color: var(--vp-nav-bg-color) !important;
 }
 
-.VPNavBar.has-sidebar .content-body,
-.VPNavBar .divider {
+.VPNavBar.has-sidebar .content-body {
     background: var(--vp-nav-bg-color);
+}
+
+.VPNavBar .divider {
+    display: none;
+}
+
+.VPNavBar .content-body .menu + .social-links::before {
+    content: none;
+}
+
+.VPNavBar .vpi-chevron-down,
+.VPNavScreen .vpi-chevron-down {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
 }
 
 .VPSidebar {
@@ -93,6 +106,10 @@
 
 .VPFeature {
     border: 1px solid var(--vp-c-divider);
+}
+
+.VPContent .VPFeatures .VPFeature.link:hover {
+    border-color: var(--vp-c-divider);
 }
 
 .vp-doc table {

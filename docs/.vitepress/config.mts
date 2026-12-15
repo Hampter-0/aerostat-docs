@@ -7,7 +7,6 @@ export default defineConfig({
   description: 'Install, configure and run AeroStat, the self-hosted status page with uptime monitoring, incidents and maintenance.',
   cleanUrls: true,
   appearance: 'force-dark',
-  scrollOffset: { selector: ['.bench-offset', '.VPNav'], padding: 24 },
   lastUpdated: true,
   sitemap: {
     hostname: 'https://aerostatus.nl',
@@ -22,9 +21,8 @@ export default defineConfig({
       { text: 'Docs', link: '/docs/guide/introduction', activeMatch: '^/docs/(guide|features|reference)/' },
       {
         text: 'Compare',
-        activeMatch: '^/docs/about/',
+        activeMatch: '^/docs/about/compare',
         items: [
-          { text: 'Benchmarks', link: '/docs/about/benchmarks' },
           { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
           { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
           { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
@@ -72,7 +70,7 @@ export default defineConfig({
         {
           text: 'About',
           items: [
-            { text: 'Benchmarks', link: '/docs/about/benchmarks' },
+            { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat' },
             { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
             { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
             { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
