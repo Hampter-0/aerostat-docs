@@ -18,6 +18,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
     nav: [
+      { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat', activeMatch: '^/docs/about/what-is-aerostat' },
       { text: 'Docs', link: '/docs/guide/introduction', activeMatch: '^/docs/(guide|features|reference)/' },
       {
         text: 'Compare',

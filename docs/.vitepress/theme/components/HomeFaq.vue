@@ -1,4 +1,6 @@
 <script setup lang="ts">
+withDefaults(defineProps<{ heading?: boolean }>(), { heading: true })
+
 const questions = [
   {
     question: 'Is AeroStat free to use?',
@@ -18,7 +20,7 @@ const questions = [
   },
   {
     question: 'How do I get told when something goes down?',
-    answer: 'By Discord, Slack, your own webhook or email. Everyone in the panel picks their own email notifications.',
+    answer: 'By Discord, Slack, Microsoft Teams, Telegram, ntfy, Gotify, Pushover, Matrix, Signal, your own webhook or email. Everyone in the panel picks their own email notifications.',
   },
   {
     question: 'Can I change how the status page looks?',
@@ -28,13 +30,13 @@ const questions = [
 </script>
 
 <template>
-  <section class="faq">
-    <h2 class="home-heading">Frequently asked questions</h2>
+  <section class="faq" :class="{ plain: !heading }">
+    <h2 v-if="heading" class="home-heading">Frequently asked questions</h2>
     <details v-for="item in questions" :key="item.question">
       <summary>{{ item.question }}</summary>
       <p>{{ item.answer }}</p>
     </details>
-    <p class="more">
+    <p v-if="heading" class="more">
       <a href="/docs/guide/introduction">Read the docs →</a>
     </p>
   </section>
@@ -45,6 +47,11 @@ const questions = [
   max-width: 640px;
   margin: 0 auto;
   padding: 24px 0 32px;
+}
+
+.faq.plain {
+  max-width: none;
+  padding-top: 4px;
 }
 
 details {
