@@ -37,6 +37,7 @@ export default defineConfig({
         {
           text: 'Getting started',
           items: [
+            { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat' },
             { text: 'Introduction', link: '/docs/guide/introduction' },
             { text: 'Installation', link: '/docs/guide/installation' },
             { text: 'Reverse proxy and HTTPS', link: '/docs/guide/reverse-proxy' },
@@ -69,9 +70,8 @@ export default defineConfig({
           ],
         },
         {
-          text: 'About',
+          text: 'Compare',
           items: [
-            { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat' },
             { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
             { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
             { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
