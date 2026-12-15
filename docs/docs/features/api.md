@@ -84,11 +84,11 @@ if (service.status === 'offline') {
 | `response` | The average response time over the last day. |
 | `cert` | How many days are left on the HTTPS certificate. |
 
-`style` picks the look: `flat` (the default), `flat-square`, `plastic` or `for-the-badge`. Colours go from green to red, so 99.9% uptime is green and 95% is red.
+`style` picks the look: `flat` (the default), `flat-square` or `for-the-badge`. Colours go from green to red, so 99.9% uptime is green and 95% is red.
 
 ```markdown
 ![Uptime](https://status.example.com/api/badge?service=website&type=uptime&period=7d)
 ![Response](https://status.example.com/api/badge?service=api&type=response&style=for-the-badge)
 ```
 
-The **Badge** card on a service page in the panel builds the link for you. Services that are hidden from the status page have no badge.
+The **Badge** card on the **Settings** tab of a service in the panel builds the link for you. Services that are hidden from the status page have no badge.

@@ -100,14 +100,14 @@ Open **When it counts as down** in the service form:
 
 ## Pausing
 
-Click **Pause** at the top of a service's page to stop checking it, for example while you move a server. While it is paused there are no checks and no messages, the status page shows it as **Paused** in grey, and the paused time doesn't count against its uptime. **Resume** checks it again within a few seconds.
+Click **Pause** on the **Settings** tab of a service to stop checking it, for example while you move a server. While it is paused there are no checks and no messages, the status page shows it as **Paused** in grey, and the paused time doesn't count against its uptime. **Resume** checks it again within a few seconds.
 
 ## Heartbeat checks
 
 Some things can't be checked from outside, like a backup script, a cron job or a server behind a firewall. A heartbeat check turns it around: the job calls AeroStat when it ran, and AeroStat warns when the calls stop.
 
 1. Add a service with the type **Heartbeat (push)** and set **Expect a heartbeat every** to how often the job runs.
-2. Open the service. Its page shows the **Push URL**, with lines to copy for curl and cron.
+2. Open the service. Its **Settings** tab shows the **Push URL**, with lines to copy for curl and cron.
 3. Call the URL at the end of your job:
 
 ```bash
@@ -124,12 +124,35 @@ Anyone with the URL can send heartbeats, so keep it private, like a password.
 
 ## Groups
 
-Put services in groups, like Websites or APIs, to keep the status page tidy. Change their order with the up and down arrows. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
+Put services in groups, like Websites or APIs, to keep the status page tidy. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
 
 Each group has two more switches:
 
 - **Open by default** shows its services on the status page right away. Closed groups show only their name and status until a visitor clicks them. A new install opens the first group.
 - **Show on status page** hides the whole group from visitors when you turn it off. It keeps being checked and still sends your own alerts.
+
+## Sorting and bulk actions
+
+With a mouse, grab a service or group anywhere and drag it to a new place. The card follows the pointer and the others make room. Press Escape to cancel a drag. Drop a service in another group to move it there, or in **Other** to take it out of its group. With the keyboard, focus the handle, press Space, move it with the arrow keys and press Space again. On a phone, hold the handle and drag.
+
+Tick the box in front of services to select them, or the box next to a group name for the whole group. Ctrl-click (Cmd on a Mac) a service to add it to the selection, Shift-click picks everything between two services. A bar at the bottom then moves them to a group, pauses, resumes or deletes them. Dragging a selected service moves the whole selection.
+
+Groups look like on the status page and show their status. Click a group to fold it, or use **Collapse all** and **Expand all**. The panel remembers this in your browser.
+
+## A service's page
+
+Click a service to open its page. The **Overview** tab shows:
+
+- Uptime over the last 24 hours, 30 days and year, and the average response time of the last day. The year comes from the daily history, so it also covers checks older than your history setting.
+- A response-time graph for a day, a week, a month or a year.
+- **Test now** and the newest checks.
+- **Events**: when it went down and came back, slow periods, and the incidents and maintenance it was part of.
+
+The **Settings** tab holds the form, the push URL, the badge, **Clear check history** and **Delete**.
+
+**Clone** at the top makes a copy with the same settings and secrets, named "(copy)". It starts checking right away, so change the address first if it should check something else.
+
+**Clear check history** removes the checks, uptime days and slow periods of one service, for example after a test. Incidents and maintenance stay. It needs the **Delete services** permission.
 
 ## On the status page
 
@@ -173,7 +196,7 @@ Next to each service's status you see the response time of its last check. Respo
 
 ## Response time graph
 
-Under Live Status the status page shows the average response time of all services, or of one service picked from the list, for the last day, week or month. Hover or tap the line to see the time and the value. Only checks that were up count, and a period with too few checks says so instead of drawing a line.
+Under Live Status the status page shows the average response time of all services, or of one service picked from the list, for the last day, week or month. Hover or tap the line to see the time and the value. The dashboard in the panel shows the same graph for each group, with a year range on top. Only checks that were up count, and a period with too few checks says so instead of drawing a line.
 
 ## Uptime history
 
