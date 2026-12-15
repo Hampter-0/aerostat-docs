@@ -7,6 +7,7 @@ Add services under **Services → Add service** and pick a check type:
 | HTTP(S) | a URL, like `https://example.com/health` | it answers with one of the expected status codes (200 by default) |
 | WebSocket | a `ws://` or `wss://` address | it accepts the WebSocket handshake |
 | Heartbeat (push) | nothing, your service calls AeroStat | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
+| Alert webhook | nothing, Grafana, Alertmanager or Zabbix send alerts | no alert fires. See [Alert webhooks](#alert-webhooks) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
 | Ping | a host name or IP address | it answers a ping (ICMP) |
 | TCP port | a host and port, like `example.com:8080` | a connection opens. For anything without a check of its own |
@@ -122,6 +123,27 @@ The service goes down when no call arrives within the interval, plus a tenth of 
 
 Anyone with the URL can send heartbeats, so keep it private, like a password.
 
+## Alert webhooks
+
+Already watch something with Grafana, Alertmanager or Zabbix? Send its alerts to AeroStat and show the result on the status page. The service is down while an alert fires and up again once the alert is resolved. AeroStat never checks it itself.
+
+1. Add a service with the type **Alert webhook**.
+2. Open the service. Its **Settings** tab shows the **Alert URL**.
+3. Send the alerts there:
+   - **Grafana**: add a contact point of the type **Webhook** with the URL, and use it in a notification policy.
+   - **Alertmanager**: add a receiver with `webhook_configs` and the URL. Keep `send_resolved` on, so the service comes back up.
+   - **Zabbix**: add a media type of the type **Webhook** that POSTs `{"status": "{EVENT.STATUS}", "message": "{EVENT.NAME}"}` to the URL.
+
+Anything else can POST JSON with a `status` and a `message`. `down`, `firing`, `problem` and `critical` count as down, `up`, `ok` and `resolved` as up:
+
+```bash
+curl -fsS -X POST -H "Content-Type: application/json" \
+  -d '{"status": "down", "message": "Disk full"}' \
+  https://status.example.com/api/push/<token>
+```
+
+The alert's summary, or its name, shows in the check log and in notifications. When several alerts fire at once, the service stays down until all of them are resolved. Uptime counts the alerts that came in, so a service that has never had an alert has no uptime yet. Keep the URL private, like a password.
+
 ## Groups
 
 Put services in groups, like Websites or APIs, to keep the status page tidy. A service without a group shows under Other. Turn on **Notify for the whole group** to get one message for the group instead of one per service, see [Notifications](/docs/features/notifications#notify-for-the-whole-group).
@@ -182,7 +204,7 @@ Cloud metadata addresses, like 169.254.169.254, are always blocked. They hand ou
 
 **System → Check log** lists every check of every service, newest first. Filter on down or up checks, one service, a date range, or search for an error. A failed check shows why, and the **i** button shows what came back: the status line, useful headers and the start of the page, or the technical error. Checks are kept as long as your history setting under **Settings → Monitoring**. The details are only shown in the panel.
 
-**Test now** on a service page runs the check right away and shows the result in a message. The result is saved in the check log like any other check and counts for alerts. A paused service isn't saved. **Open the check log** on the service page shows only that service. Heartbeat checks have no Test now, since they wait for your job.
+**Test now** on a service page runs the check right away and shows the result in a message. The result is saved in the check log like any other check and counts for alerts. A paused service isn't saved. **Open the check log** on the service page shows only that service. Heartbeat checks and alert webhooks have no Test now, since they wait for a call.
 
 ## Late checks
 

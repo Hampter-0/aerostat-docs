@@ -14,7 +14,7 @@ Pick a command by its number or name:
 | `create-admin` | Creates an admin account, or sets a new password for an existing one |
 | `users` | Lists all accounts, with who is admin and who is suspended |
 | `reset-password` | Sets a new password for an account, by username or email |
-| `unblock` | Lifts a sign-in block for an account or IP address |
+| `unblock` | Lifts a sign-in block for an account or IP address. Type `all` to lift every block |
 | `reset-2fa` | Turns off the authenticator app and email codes and removes the recovery codes |
 | `remove-passkeys` | Removes every passkey of an account and turns password sign-in back on |
 | `enable-password-login` | Turns password sign-in back on |
@@ -24,8 +24,11 @@ Pick a command by its number or name:
 | `restore` | Puts a backup back, after backing up the database as it is now |
 | `set-owner` | Makes an account the owner, every other owner becomes a normal admin |
 | `unsuspend` | Lets a suspended account sign in again |
+| `clear-logs` | Deletes the activity log, the deliveries or the check details, or all three. Leave the number of days empty to delete everything, or fill in a number to keep the newest entries. Type the name of the log to confirm |
+| `clear-cache` | Removes the cached uptime and response times from Redis and builds the uptime history again right away. Use it when the bars look wrong |
+| `logout-all` | Signs everyone out of the panel, you included |
 
-Each change shows up under **Activity** in the panel.
+Each change shows up under **Activity** in the panel. After `clear-logs`, one line says what was cleared.
 
 ## create-admin
 

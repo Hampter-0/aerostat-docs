@@ -72,8 +72,16 @@ Tick **Suspended** on a user's page to stop them without deleting the account:
 
 Nobody can suspend themselves or the owner, and only the owner can suspend an admin. Locked out of every admin account? `unsuspend` in the [command line](/docs/reference/cli) works from the server.
 
+## View as
+
+To see the panel the way someone else does, open their page under **Users** and press **View as**. You see exactly their pages and buttons, with their permissions. A banner at the top shows it. **Stop viewing** in the account menu at the top right brings you back to your own account. It ends on its own after an hour.
+
+- Admins can view everyone but other admins and the owner. The owner can also view admins. Nobody can view as the owner.
+- Security settings can't be changed meanwhile: passwords, two-factor, passkeys, API keys, users, roles, backups and system settings.
+- The activity log shows when you started and stopped, and changes you make meanwhile show under their name with a note that you made them.
+
 ## Activity log
 
-Everything people change in the panel shows up under **Activity**: who did it, when, and from which IP address, with search and filters. Changes made with the command line show up there too.
+Everything people change in the panel shows up under **Activity**: who did it, when, and from which IP address, with search and filters. Changes made with the command line show up there too. It is kept for a year, change that under **Settings → Monitoring → Logs**.
 
 When someone changes your password or email in the panel, you get an [email about it](/docs/features/sign-in#security-emails).

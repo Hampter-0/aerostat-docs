@@ -1,6 +1,6 @@
 # Notifications
 
-AeroStat can tell you when something happens on Discord, Slack, Microsoft Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, your own webhook and by email.
+AeroStat can tell you when something happens on Discord, Slack, Microsoft Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, PagerDuty, your own webhook and by email.
 
 ## Channels
 
@@ -24,6 +24,7 @@ The chat and push channels open a form of their own. Tokens are stored encrypted
 | **ntfy** | A topic name, like `aerostat-alerts-x7k2`. Leave the server empty for ntfy.sh or fill in your own. Add an access token for a topic that needs a login. Down messages get the highest priority. |
 | **Gotify** | The address of your Gotify server and the token of an application you made in it. |
 | **Pushover** | Your user key (or a group key) and the API token of an application you made on pushover.net. Pick a device to send to one device only. |
+| **PagerDuty** | In PagerDuty, open a service, go to **Integrations** and add **Events API V2**. Copy its integration key. A service or group going down opens an alert and it is resolved when it is back. An incident opens an alert until it is resolved. Other messages, like maintenance, don't go to PagerDuty. The test button opens a test alert and resolves it right away. |
 
 AeroStat refuses addresses that point at cloud metadata services, so a channel can't be used to read secrets from the server it runs on. Addresses in your own network, like a Gotify or signal-cli container, work fine.
 

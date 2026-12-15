@@ -46,9 +46,19 @@ If you changed `docker-compose.yml` yourself, compare it with the `.bak` copy an
 
 The panel shows the running version at the bottom of the sidebar. When a newer release is out, people with the View system permission see a notice on the dashboard with a link to the release notes and a button that copies the update command. AeroStat reads the public releases feed on GitHub every six hours, and right away when you click **Check for updates** under **System → Updates**. Nothing about your installation is sent; set `UPDATE_CHECK=false` to turn it off.
 
+## Update from the panel
+
+The optional updater container lets admins install a new version with **Update now** under **System → Updates**. It runs `docker compose pull` and `docker compose up -d` in your AeroStat folder, so it needs the Docker socket, which is the same as root on your server. That is why it is off until you start it yourself, from the folder with `docker-compose.yml`:
+
+```bash
+docker compose --profile updater up -d
+```
+
+Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. The button only shows when a newer version is out and the updater runs. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
+
 ## Automatic updates
 
-AeroStat can't update itself: that would need access to the Docker socket, which is the same as root on your server. If you want automatic updates, run [Watchtower](https://containrrr.dev/watchtower/) next to it, limited to the AeroStat containers:
+AeroStat doesn't update itself on a schedule. If you want automatic updates, run [Watchtower](https://containrrr.dev/watchtower/) next to it, limited to the AeroStat containers:
 
 ```yaml
   watchtower:

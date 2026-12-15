@@ -40,6 +40,18 @@ The sign-in page shows **Forgot password?** when email is set up and the status 
 
 Without email, an admin can set a new password on the user's page, or use `reset-password` in the [command line](/docs/reference/cli).
 
+## Private status page
+
+The status page is public by default. To show it only to people with a password, open **Settings → General → Private status page**, tick **Ask visitors for a password** and set the password.
+
+- Visitors see a password page first. After the right password, a cookie keeps them in for 30 days.
+- People signed in to the panel get in without it.
+- A new password logs out everyone who entered the old one.
+- While the page is private, the status API, badges and share images need the password too, updates by email are off, and search engines are asked to skip the page. Heartbeat and alert URLs, the calendar link and unsubscribe links keep working.
+- After 10 wrong passwords from one address, it has to wait 15 minutes.
+
+Untick it to make the page public again. The password stays saved for next time.
+
 ## Security emails
 
 When email is set up, AeroStat emails a user when their sign-in changes: password changed or reset, email address changed (sent to the old address), passkey added or removed, password sign-in turned on or off, two-factor turned on or off, new recovery codes, or two-factor reset by an admin. Each email says when it happened and from which IP address, so someone whose account is taken over finds out. Users without an email address get nothing.

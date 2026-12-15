@@ -11,7 +11,15 @@ Every AeroStat site has a small public API, so other sites and tools can show yo
   "status": "operational",
   "last_checked": "2026-11-15T16:40:12Z",
   "services": [
-    { "id": "website", "name": "Website", "group": "Websites", "status": "online", "slow": false, "last_checked": "2026-11-15T16:40:12Z" }
+    {
+      "id": "website",
+      "name": "Website",
+      "group": "Websites",
+      "status": "online",
+      "slow": false,
+      "last_checked": "2026-11-15T16:40:12Z",
+      "uptime": { "24h": 100, "7d": 99.95, "30d": 99.9, "90d": 99.87 }
+    }
   ],
   "ongoing_incidents": [],
   "maintenance_in_progress": []
@@ -19,6 +27,8 @@ Every AeroStat site has a small public API, so other sites and tools can show yo
 ```
 
 `status` is one of `operational`, `degraded` (an incident is ongoing), `outage` (a service is down), `maintenance` or `no_services`. A service is `online`, `offline`, `pending` (not checked yet) or `paused`. `slow` is true while it answers much slower than usual. Each incident and maintenance lists the ids of the `services` it affects. Check URLs are never included.
+
+`uptime` is the share of checks that were up over the last 24 hours, 7, 30 and 90 days, in percent with two decimals. It is the same number the uptime badge shows. A period without any checks yet, like for a service you just added, is `null`. Checks are kept as long as **Keep check history for** under **Settings → Monitoring** (60 days by default), so with a shorter history `90d` covers what is kept. The numbers are worked out once a minute.
 
 ## One service
 
@@ -32,6 +42,7 @@ Every AeroStat site has a small public API, so other sites and tools can show yo
   "status": "online",
   "slow": false,
   "last_checked": "2026-11-15T16:40:12Z",
+  "uptime": { "24h": 100, "7d": 99.95, "30d": 99.9, "90d": 99.87 },
   "ongoing_incidents": [],
   "maintenance_in_progress": []
 }
@@ -51,7 +62,7 @@ if (service.status === 'offline') {
 
 ## Response times
 
-`GET /api/response-times?range=day` returns the average response time per time slot, the same data as the graph on the status page. `range` is `day` (5 minute slots), `week` (30 minutes) or `month` (2 hours); add `&service=<id>` for one service.
+`GET /api/response-times?range=day` returns the average response time per time slot, the same data as the graph on the status page. `range` is `day` (5 minute slots), `week` (30 minutes) or `month` (2 hours). Add `&service=<id>` for one service.
 
 ```json
 {
@@ -80,7 +91,7 @@ if (service.status === 'offline') {
 | Type | Shows |
 | --- | --- |
 | `status` | Up, down, degraded or maintenance. The default. |
-| `uptime` | The uptime of a service, like 99.98%. Add `period=1d`, `7d` or `30d`, 30 days by default. |
+| `uptime` | The uptime of a service, like 99.98%. Add `period=1d`, `7d`, `30d` or `90d`, 7 days by default. |
 | `response` | The average response time over the last day. |
 | `cert` | How many days are left on the HTTPS certificate. |
 
