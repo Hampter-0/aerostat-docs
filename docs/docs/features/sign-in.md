@@ -48,6 +48,7 @@ The status page is public by default. To show it only to people with a password,
 - People signed in to the panel get in without it.
 - A new password logs out everyone who entered the old one.
 - While the page is private, the status API, badges and share images need the password too, updates by email are off, and search engines are asked to skip the page. Heartbeat and alert URLs, the calendar link and unsubscribe links keep working.
+- Scripts and other sites can still read the status API with an API key that can read **Status API**. See [Status API and badges](/docs/features/api#private-status-pages). Badges stay closed, since an image can't send a key.
 - After 10 wrong passwords from one address, it has to wait 15 minutes.
 
 Untick it to make the page public again. The password stays saved for next time.

@@ -1,6 +1,6 @@
 # Reverse proxy and HTTPS
 
-Put AeroStat behind a reverse proxy for HTTPS. Set `AEROSTAT_BIND=127.0.0.1` in `.env` so port 3000 is only reachable through the proxy. Only the frontend is published; the backend stays on the internal Docker network.
+Put AeroStat behind a reverse proxy for HTTPS. Set `AEROSTAT_BIND=127.0.0.1` in `.env` so port 3000 is only reachable through the proxy. Only the frontend is published. The backend stays on the internal Docker network.
 
 The proxy has to pass the original host, protocol and client IP. The sign-in cookie is marked `Secure` when `X-Forwarded-Proto` is `https`, and the client IP is used to block repeated failed sign-ins.
 
@@ -57,7 +57,9 @@ server {
 }
 ```
 
-`client_max_body_size` allows uploads of logos, avatars and backups; nginx stops anything over 1 MB by default. Use `$remote_addr` as shown, so the proxy replaces any `X-Forwarded-For` a visitor sends and AeroStat sees the real IP.
+`client_max_body_size` allows uploads of logos, avatars and backups. nginx stops anything over 1 MB by default. Use `$remote_addr` as shown, so the proxy replaces any `X-Forwarded-For` a visitor sends and AeroStat sees the real IP.
+
+The status page and the panel update live over a request that stays open (`/api/live` and `/manage/live`). AeroStat tells nginx not to buffer it and sends a small keep-alive every 15 seconds, so the config above needs nothing extra. Caddy and Cloudflare Tunnel pass it on as it is too.
 
 For a free certificate from Let's Encrypt, run `certbot --nginx -d status.example.com`.
 

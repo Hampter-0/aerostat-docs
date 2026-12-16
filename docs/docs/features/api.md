@@ -74,6 +74,16 @@ if (service.status === 'offline') {
 }
 ```
 
+## Private status pages
+
+While the status page is [private](/docs/features/sign-in#private-status-page), the API answers `401` without a key. Make an API key under **System → API keys** and tick **Status API** under **Can read**, then send it with each request:
+
+```sh
+curl -H 'Authorization: Bearer aerostat_…' https://status.example.com/api/status
+```
+
+The key opens `/api/status` and `/api/response-times`. Keep it on a server, not in code that runs in the browser, since anyone who sees it can read your status. Badges and share images stay closed on a private page, since an image can't send a key.
+
 ## Badges
 
 `GET /api/badge` returns an SVG badge for a README or website:

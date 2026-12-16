@@ -8,9 +8,10 @@ AeroStat shows the state of every service at `/metrics`, in the text format Prom
 
 1. Give it a name, like `Prometheus`.
 2. Pick when it expires: after 30 days, 90 days, a year or never.
-3. Click **Create key** and copy the key. It is shown only once. AeroStat only keeps a fingerprint of it.
+3. Under **Can read**, tick **Metrics**. **Status API** is for reading the [status API](/docs/features/api) while the status page is private. A key can have both.
+4. Click **Create key** and copy the key. It is shown only once. AeroStat only keeps a fingerprint of it.
 
-The list shows when each key was last used and when it expires. **Revoke** stops a key right away. An expired key gets an **Expired** label and no longer works. Making and revoking keys needs the **API keys** permission and shows up in **Activity**.
+The list shows what each key can read, when it was last used and when it expires. Keys made before 0.42.0 can read Metrics. **Revoke** stops a key right away. An expired key gets an **Expired** label and no longer works. Making and revoking keys needs the **API keys** permission and shows up in **Activity**.
 
 Send the key as a bearer token:
 
