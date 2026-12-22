@@ -54,7 +54,7 @@ The optional updater container lets admins install a new version with **Update n
 docker compose --profile updater up -d
 ```
 
-Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. The button only shows when a newer version is out and the updater runs. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
+Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. **System → Updates** says whether updates from the panel are on or off. The button only shows when a newer version is out and the updater runs. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
 
 ## Automatic updates
 

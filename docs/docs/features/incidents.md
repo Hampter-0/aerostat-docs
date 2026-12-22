@@ -25,6 +25,8 @@ Each update has a status, which moves the incident along:
 | Monitoring | A fix is out, we are watching |
 | Resolved | Everything is back to normal |
 
+Resolving an incident doesn't bring a service back up. When one of its services is still down, the panel asks to confirm first. Resolved it anyway and the service never came back? The overview then lists it under **Down without an incident** with a **Reopen incident** button.
+
 ### Past incidents
 
 The status page lists the incidents of the last 7 days under **Past incidents**, one day at a time, with "No incidents reported" on quiet days. Older incidents are under **Incidents**.
@@ -39,7 +41,7 @@ An incident keeps the time it really started and ended, not the time you typed i
 
 ## Maintenance
 
-Plan maintenance under **Maintenance → Schedule maintenance** with a start, an end and the affected services. Visitors see it coming on the status page.
+Plan maintenance under **Maintenance → Schedule maintenance** with a start, an end and the affected services. Visitors see it coming on the status page: the first three planned windows show at the top, with a link to the rest.
 
 Planned maintenance is yellow, maintenance in progress blue. A service that is down while its maintenance is in progress shows **Maintenance** in blue instead of red, both live and in its uptime bar.
 
@@ -52,6 +54,8 @@ Planned maintenance is yellow, maintenance in progress blue. A service that is d
 
 Cancelled maintenance can be brought back.
 
+AeroStat adds an **In progress** update when the maintenance starts and a **Completed** update when it ends, so you don't have to post them. Posting one yourself, earlier or with your own message, works too. It isn't added twice.
+
 The newest update in the timeline sets the status. Posting an update or editing the newest one to **In progress** or **Completed** moves the start or end to now. Editing an older update only changes the timeline.
 
 ### Recurring maintenance
@@ -62,7 +66,7 @@ Pick how often it comes back under **Repeats**:
 - **Every month**: the same day of the month. In a shorter month it moves to the last day, so the 31st becomes the 30th or the 28th.
 - **Cron schedule**: when each window starts, in five parts: minute, hour, day of month, month and day of week. `0 3 * * 0` is 03:00 every Sunday, `30 2 1 * *` is 02:30 on the first of each month.
 
-Pick the timezone the times are in. A window at 02:00 stays at 02:00 when the clocks change. Each window lasts as long as the first one.
+Pick the timezone the times are in. A window at 02:00 stays at 02:00 when the clocks change. Each window lasts as long as the first one. Starting early or finishing early doesn't change the rest of the series: the next window keeps the planned time and length.
 
 When a window ends, AeroStat plans the next one with the same title, description and services, and sends the usual "maintenance planned" message. Visitors see the next window on the status page. The repeat moves to the new window, so edit or cancel that one to change or stop the series. Windows missed while the server was off are skipped.
 

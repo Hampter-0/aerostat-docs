@@ -12,8 +12,8 @@ A theme zip holds up to five files. All of them are optional.
 | --- | --- |
 | `theme.json` | The name, and where the theme applies |
 | `style.css` | The CSS |
-| `header.html` | HTML at the top of every page the theme applies to |
-| `footer.html` | HTML at the bottom of every page the theme applies to |
+| `header.html` | HTML at the top of every status page |
+| `footer.html` | HTML at the bottom of every status page |
 | `script.js` | JavaScript that runs on every page the theme applies to once it has loaded |
 
 `theme.json` looks like this:
@@ -25,7 +25,7 @@ A theme zip holds up to five files. All of them are optional.
 }
 ```
 
-`target` is `status` for the status page, `panel` for the panel, or `both`. On the pages it applies to, all of the theme is used: CSS, HTML and JavaScript. The files can also sit in one folder inside the zip. A zip can be at most 1 MB, and each file at most 100 KB.
+`target` is `status` for the status page, `panel` for the panel, or `both`. The CSS and JavaScript are used wherever the theme applies. The header and footer HTML only show on the status page, never in the panel. The files can also sit in one folder inside the zip. A zip can be at most 1 MB, and each file at most 100 KB.
 
 **Download** on a theme in **Settings → Themes** saves it in exactly this format, so the easiest start is to create a theme in the panel and download it.
 

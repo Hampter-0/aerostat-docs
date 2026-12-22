@@ -13,7 +13,7 @@ Both are free, open source and run on your own server with Docker. Both are buil
 
 ## Features
 
-Only what AeroStat has is listed. Where both have it, both get a check mark.
+A check mark means the feature is built in.
 
 <CompareTable table="features" tool="kener" />
 

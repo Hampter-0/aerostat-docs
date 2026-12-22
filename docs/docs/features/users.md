@@ -77,8 +77,8 @@ Nobody can suspend themselves or the owner, and only the owner can suspend an ad
 To see the panel the way someone else does, open their page under **Users** and press **View as**. You see exactly their pages and buttons, with their permissions. A banner at the top shows it. **Stop viewing** in the account menu at the top right brings you back to your own account. It ends on its own after an hour.
 
 - Admins can view everyone but other admins and the owner. The owner can also view admins. Nobody can view as the owner.
-- Security settings can't be changed meanwhile: passwords, two-factor, passkeys, API keys, users, roles, backups and system settings.
-- The activity log shows when you started and stopped, and changes you make meanwhile show under their name with a note that you made them.
+- You can only look. Forms are switched off and every change is refused, so nothing happens to their account.
+- The activity log shows when you started and stopped.
 
 ## Activity log
 

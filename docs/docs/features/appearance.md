@@ -74,11 +74,11 @@ The **Settings → Themes** tab holds your own code as themes you can turn on an
 | Field | What it does |
 | --- | --- |
 | CSS | Added to every page the theme applies to. Override colours or fonts, or hide parts. |
-| Header HTML | Shown under the top bar of every public page, for a banner or announcement. |
-| Footer HTML | Shown at the bottom of every public page, above "Powered by". |
-| JavaScript | Runs on every public page once it has loaded, for analytics or a chat widget. |
+| Header HTML | Shown under the top bar of every status page, for a banner or announcement. Never shown in the panel. |
+| Footer HTML | Shown at the bottom of every status page, above "Powered by". Never shown in the panel. |
+| JavaScript | Runs on every page the theme applies to once it has loaded, for analytics or a chat widget. |
 
-The CSS, HTML and JavaScript are used on every page the theme applies to. Scripts inside the HTML fields don't run. Put them in the JavaScript field. Each field can hold up to 100 KB.
+The CSS and JavaScript are used on every page the theme applies to, the HTML only on the status page. Scripts inside the HTML fields don't run. Put them in the JavaScript field. Each field can hold up to 100 KB.
 
 ### Safe mode
 
