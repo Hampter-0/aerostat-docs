@@ -54,7 +54,7 @@ The optional updater container lets admins install a new version with **Update n
 docker compose --profile updater up -d
 ```
 
-Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. **System → Updates** says whether updates from the panel are on or off. The button only shows when a newer version is out and the updater runs. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
+Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. **System → Updates** says whether updates from the panel are on or off. The button only shows when a newer version is out and the updater runs. While it runs the page shows how far it is: start, download, restart. You keep seeing the old version until the restart, and the page reloads by itself when the update is done. When it fails, admins see the last lines of the output. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
 
 ::: tip Docker container checks down after an update from the panel?
 The updater before 0.44.1 gave the backend the wrong Docker address. Run `docker compose up -d` on the server to fix it right away. From 0.44.1 on the backend corrects this itself.
