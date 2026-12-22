@@ -56,6 +56,10 @@ docker compose --profile updater up -d
 
 Add `updater` to `COMPOSE_PROFILES` in `.env` to keep it on after a restart, for example `COMPOSE_PROFILES=postgres,updater`. **System → Updates** says whether updates from the panel are on or off. The button only shows when a newer version is out and the updater runs. A backup is made first when **Backup before an update** is on. Leave the updater off if other people can reach your server's Docker.
 
+::: tip Docker container checks down after an update from the panel?
+The updater before 0.44.1 gave the backend the wrong Docker address. Run `docker compose up -d` on the server to fix it right away. From 0.44.1 on the backend corrects this itself.
+:::
+
 ## Automatic updates
 
 AeroStat doesn't update itself on a schedule. If you want automatic updates, run [Watchtower](https://containrrr.dev/watchtower/) next to it, limited to the AeroStat containers:

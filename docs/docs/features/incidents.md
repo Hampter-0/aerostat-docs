@@ -27,6 +27,8 @@ Each update has a status, which moves the incident along:
 
 Resolving an incident doesn't bring a service back up. When one of its services is still down, the panel asks to confirm first. Resolved it anyway and the service never came back? The overview then lists it under **Down without an incident** with a **Reopen incident** button.
 
+More than one service down without an incident? **One incident for all** opens a new incident with every one of them filled in.
+
 ### Past incidents
 
 The status page lists the incidents of the last 7 days under **Past incidents**, one day at a time, with "No incidents reported" on quiet days. Older incidents are under **Incidents**.
