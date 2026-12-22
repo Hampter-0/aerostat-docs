@@ -5,26 +5,66 @@ Add services under **Services → Add service** and pick a check type:
 | Type | Checks | Up when |
 | --- | --- | --- |
 | HTTP(S) | a URL, like `https://example.com/health` | it answers with one of the expected status codes (200 by default) |
+| Page in a real browser | a URL | the page loads in a real browser, with its scripts. See [Real browser](#real-browser) |
+| gRPC service | a host, optionally with a port (50051) | its health service says `SERVING`. See [Options per type](#options-per-type) |
 | WebSocket | a `ws://` or `wss://` address | it accepts the WebSocket handshake |
 | Heartbeat (push) | nothing, your service calls AeroStat | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
 | Alert webhook | nothing, Grafana, Alertmanager or Zabbix send alerts | no alert fires. See [Alert webhooks](#alert-webhooks) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
 | Ping | a host name or IP address | it answers a ping (ICMP) |
+| SNMP device | a host, optionally with a port (161) | it answers over SNMP v2c, with the expected value when you set one |
+| RADIUS | a host, optionally with a port (1812) | it gives an answer made with the shared secret |
 | TCP port | a host and port, like `example.com:8080` | a connection opens. For anything without a check of its own |
 | Docker container | a container, picked from a list | the container runs and is not unhealthy. See [Docker containers](#docker-containers) |
 | PostgreSQL | a host, optionally with a port (5432) | it answers like a PostgreSQL server |
 | MySQL or MariaDB | a host, optionally with a port (3306) | it greets like a MySQL or MariaDB server |
 | Redis | a host, optionally with a port (6379) | it answers `PING` |
+| SQL Server | a host, optionally with a port (1433) | it answers like SQL Server |
+| MongoDB | a host, optionally with a port (27017) | it answers `hello` |
+| MQTT | a broker, optionally with a port (1883) | it answers, and a message arrives when you set a topic |
+| Kafka | a broker, optionally with a port (9092) | it says which requests it knows |
 | SMTP | a mail server, optionally with a port (25), like `mail.example.com:587` | it greets with `220`. On port 465 over TLS, with a valid certificate |
 | IMAP | a mail server, optionally with a port (143), like `mail.example.com:993` | it greets with `* OK`. On port 993 over TLS, with a valid certificate |
 | POP3 | a mail server, optionally with a port (110), like `mail.example.com:995` | it greets with `+OK`. On port 995 over TLS, with a valid certificate |
 | Minecraft Java | a server address, optionally with a port (25565) | it answers the server list ping |
 | Minecraft Bedrock | a server address, optionally with a port (19132) | it answers a Bedrock ping |
 | Source game | a server address, optionally with a port (27015) | it answers a server info query. For CS2, Rust, Garry's Mod, ARK and other Source games |
+| Steam server list | a server address, optionally with a port (27015) | Steam lists the server. Needs a Steam Web API key |
 
 The database and mail checks need no password. They speak the first few bytes of the real protocol, so a server that hangs counts as down even when its port is open. A server that answers "log in first" is up. The mail checks never send mail. Inside a Docker network a short name such as `db` works too.
 
 Checks run every 30 seconds up to every 24 hours, with a timeout of 10 seconds. A service is marked down after two failed checks in a row. Change this for all services under **Settings → Monitoring**, or per service, see [When it counts as down](#when-it-counts-as-down).
+
+## Options per type
+
+- **SNMP.** Enter the community of the device, or leave it empty for `public`. The **OID** is the value to ask for. Empty asks how long the device has been running. With **Must be** the check is down when the value is something else, for example `1` for a port that has to be up. The community is sent unencrypted, that is how SNMP v2c works, so use it inside your own network.
+- **RADIUS.** Add AeroStat's address as a client on the RADIUS server, with a shared secret. AeroStat asks for the server's status, which FreeRADIUS answers by default. Some other servers don't know that question. Fill in a **Username** for those. AeroStat then tries to sign in with a random password. A refusal counts as up, because the server answered. Use a name that doesn't exist, so no real account gets locked.
+- **MQTT.** Without options the check is up when the broker answers. With a username the sign-in has to work too. With a **Topic** a message has to arrive within the timeout, and it can have to contain a word. A retained message arrives right away, so that works best.
+- **gRPC.** AeroStat calls `grpc.health.v1.Health/Check`. Enter a **Service name** to ask about one service. Without a name, a server that has no health service is up as well, because it answered.
+- **Steam.** Asks Steam whether it lists a server on this IPv4 address and port. Make a key at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey).
+- **TLS.** MQTT, Kafka, MongoDB and gRPC have **Use TLS**, for ports that only take encrypted connections. Turn on **Ignore certificate errors** for a self-signed certificate.
+
+Passwords, communities, secrets and keys are stored encrypted and never shown again. When you pick another check type, the saved one is removed.
+
+## Real browser
+
+A normal HTTP check only reads what the server sends. A page that is built by scripts can answer with `200` and still stay blank. This check opens the page in Chromium. It is up when the page loads without an error status (400 and higher), and shows your **Keyword** when you set one. The word may be in the title or in the visible text, and scripts get until the timeout to put it there. With **Must not be on the page** the word has to be gone after two seconds.
+
+The browser is a container of its own ([Gotenberg](https://gotenberg.dev)) and uses up to 1 GB of memory, so it is off by default. Add `browser` to `COMPOSE_PROFILES` in `.env` and start it:
+
+```bash
+COMPOSE_PROFILES=postgres,browser
+```
+
+```bash
+docker compose up -d
+```
+
+Installed before 0.45.0? Download the new `docker-compose.yml` first, see [Updating](/docs/guide/updating).
+
+AeroStat opens one page at a time, so give these checks an interval of a few minutes and a timeout of 30 seconds.
+
+The container has a network of its own. A page can't reach Redis or the other containers, and the browser can't open them by their Docker name either. Use the address visitors use. If you turned on **Block private addresses**, also set `BROWSER_BLOCK_PRIVATE=true` in `.env`. AeroStat checks the address you enter, and this makes the browser refuse private addresses that a page redirects to.
 
 ## Docker containers
 

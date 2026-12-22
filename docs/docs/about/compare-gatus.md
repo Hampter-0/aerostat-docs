@@ -20,7 +20,7 @@ A check mark means the feature is built in.
 ## Which should you choose?
 
 ::: info Stay on Gatus
-If you want your checks in a YAML file in Git, you are the only one who changes them, and you like one small binary that can even run without a database. Gatus also has more kinds of checks, like gRPC, SSH and WebSocket, and many more alert services.
+If you want your checks in a YAML file in Git, you are the only one who changes them, and you like one small binary that can even run without a database. Gatus also has SSH checks and many more alert services.
 :::
 
 ::: tip Pick AeroStat

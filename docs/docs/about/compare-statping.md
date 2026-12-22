@@ -20,7 +20,7 @@ A check mark means the feature is built in.
 ## Which should you choose?
 
 ::: info Stay on Statping-ng
-If it already runs well for you and you don’t need anything new. Statping-ng also has UDP and gRPC checks and a mobile app made by others.
+If it already runs well for you and you don’t need anything new. Statping-ng also has UDP checks and a mobile app made by others.
 :::
 
 ::: tip Pick AeroStat

@@ -21,8 +21,10 @@ Site name, contact link, colour, logo, favicon, timezone and data retention can 
 
 | Variable | Default | |
 | --- | --- | --- |
-| `COMPOSE_PROFILES` | `postgres` | Extra parts to start: `postgres` for the Postgres that comes with AeroStat, `docker` for the read-only Docker proxy, `caddy` for HTTPS and `tunnel` for a Cloudflare Tunnel. Comma separated, like `postgres,docker`. Leave out `postgres` when you use your own |
+| `COMPOSE_PROFILES` | `postgres` | Extra parts to start: `postgres` for the Postgres that comes with AeroStat, `docker` for the read-only Docker proxy, `browser` for [checks in a real browser](/docs/features/monitoring#real-browser), `caddy` for HTTPS and `tunnel` for a Cloudflare Tunnel. Comma separated, like `postgres,docker`. Leave out `postgres` when you use your own |
 | `DOCKER_HOST` | `http://docker-proxy:2375` | Where Docker container checks ask which containers run |
+| `BROWSER_URL` | `http://browser:3000` | Where browser checks open their pages |
+| `BROWSER_BLOCK_PRIVATE` | `false` | Set to `true` so the browser refuses private addresses, also when a page redirects to one |
 | `DATABASE_URL` | Made on the first start | Postgres connection string. Set it for your own Postgres |
 | `DATABASE_MAX_CONNECTIONS` | `20` | How many Postgres connections the backend may open at once, from 2 to 200. Raise it for hundreds of services or many visitors at the same time |
 | `DB_USER`, `DB_PASSWORD`, `DB_NAME` | `aerostat`, random, `aerostat` | The Postgres that comes with AeroStat only. The password is made on the first start when empty |
