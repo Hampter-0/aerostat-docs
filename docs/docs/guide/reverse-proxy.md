@@ -63,6 +63,15 @@ The status page and the panel update live over a request that stays open (`/api/
 
 For a free certificate from Let's Encrypt, run `certbot --nginx -d status.example.com`.
 
+## More than one domain
+
+An [extra status page](/docs/features/status-pages) can have a domain of its own. Send it to AeroStat the same way as the main domain:
+
+- **Caddy from the compose file:** put the domains in `AEROSTAT_DOMAIN` with a comma, like `AEROSTAT_DOMAIN=status.example.com, status.shop.com`. An older `docker-compose.yml` needs a fresh download first.
+- **Cloudflare Tunnel:** add a second public hostname to the tunnel with the same service, `http://frontend:3000`.
+- **Your own Caddy:** put the domains on one line, like `status.example.com, status.shop.com {`.
+- **nginx:** add the domain to `server_name` and to the certificate.
+
 ## Why the client IP matters
 
 AeroStat only trusts `X-Forwarded-For` when the connection comes from a private address, like a proxy on the same server or Docker network. A visitor who connects straight to port 3000 from the internet is seen by their real address, whatever header they send. A visitor on your own local network could still send a made-up header, so for anything beyond a home lab run AeroStat behind a proxy and set `AEROSTAT_BIND=127.0.0.1`.

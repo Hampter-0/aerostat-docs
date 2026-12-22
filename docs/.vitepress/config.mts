@@ -51,6 +51,7 @@ export default defineConfig({
             { text: 'Monitoring', link: '/docs/features/monitoring' },
             { text: 'Incidents and maintenance', link: '/docs/features/incidents' },
             { text: 'Notifications', link: '/docs/features/notifications' },
+            { text: 'More status pages', link: '/docs/features/status-pages' },
             { text: 'Subscribers', link: '/docs/features/subscribers' },
             { text: 'Appearance and custom code', link: '/docs/features/appearance' },
             { text: 'Making a theme', link: '/docs/features/making-themes' },

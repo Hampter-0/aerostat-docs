@@ -37,4 +37,6 @@ Subscribers only get the ones that touch the groups they picked. An incident or 
 
 ## The list
 
+With [extra status pages](/docs/features/status-pages#subscribers) the list also says on which page someone signed up.
+
 **Subscribers** shows every address, what it picked and whether it is confirmed. Search by address, or remove one. A removed subscriber can sign up again on the status page.

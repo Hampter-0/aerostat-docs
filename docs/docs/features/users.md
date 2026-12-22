@@ -38,6 +38,7 @@ Permissions come in groups:
 | Incidents | view, create, post updates, edit, delete |
 | Maintenance | view, schedule, post updates, edit, cancel and reactivate, delete |
 | Services | view, add, edit, delete, check now, and add, edit or delete groups |
+| Status pages | view, add, edit, delete [extra status pages](/docs/features/status-pages) |
 | Settings | general, appearance, monitoring, Docker hosts, time and region, custom code, notifications |
 | Activity | view the activity log |
 | System | view, email settings, backups, delivery log, send again |

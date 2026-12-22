@@ -20,7 +20,7 @@ A check mark means the feature is built in.
 ## Which should you choose?
 
 ::: info Stay on Kener
-If you need more than one status page, visitors who subscribe by email, or the page in many languages. Kener has those and AeroStat does not yet.
+If you need the page in many languages. Kener has that and AeroStat does not yet.
 :::
 
 ::: tip Pick AeroStat

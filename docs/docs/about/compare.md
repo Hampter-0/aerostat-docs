@@ -20,7 +20,7 @@ A check mark means the feature is built in.
 ## Which should you choose?
 
 ::: info Stay on Uptime Kuma
-If you watch your services on your own, you only need alerts for yourself, and a status page is a small extra for you. Uptime Kuma also has more kinds of checks, more than one status page and many more notification services.
+If you watch your services on your own, you only need alerts for yourself, and a status page is a small extra for you. Uptime Kuma also has more kinds of checks and many more notification services.
 :::
 
 ::: tip Pick AeroStat

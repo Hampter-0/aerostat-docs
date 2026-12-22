@@ -73,6 +73,7 @@ export const features: Group[] = [
     title: 'Status page',
     rows: [
       { label: 'Public status page', aerostat: true, other: { kuma: true, gatus: true, kener: true, statping: true } },
+      { label: 'More than one status page', aerostat: true, other: { kuma: true, kener: true } },
       { label: 'Uptime bars per day', aerostat: true, other: { kuma: 'Recent checks only', gatus: 'Recent checks only', kener: true, statping: true } },
       { label: 'Incidents with updates', aerostat: 'Timeline and history', other: { kuma: 'One message each', gatus: 'Announcements only', kener: 'Timeline and history', statping: 'Per service, no history page' } },
       { label: 'Planned maintenance on the page', aerostat: true, other: { kuma: true, gatus: 'Only mutes alerts', kener: true, statping: 'Messages with a time' } },

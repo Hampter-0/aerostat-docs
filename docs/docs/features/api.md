@@ -74,6 +74,10 @@ if (service.status === 'offline') {
 }
 ```
 
+## Extra status pages
+
+Every [extra status page](/docs/features/status-pages) has its own API and badges, with only the services on that page. Put the path of the page in front, like `/s/shop/api/status`, or use its own domain.
+
 ## Private status pages
 
 While the status page is [private](/docs/features/sign-in#private-status-page), the API answers `401` without a key. Make an API key under **System → API keys** and tick **Status API** under **Can read**, then send it with each request:
