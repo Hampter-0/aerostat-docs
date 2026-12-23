@@ -71,13 +71,13 @@ The theme CSS is added after the built-in styles and after the colours from **Cu
 
 ## Fonts
 
-Load a font with `@import` at the top of `style.css`, then set it on the root:
+Inter and League Spartan come with AeroStat, so you can use those by name. Load another font with `@import` at the top of `style.css`, then set it on the root:
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap');
 
 :root {
-    font-family: 'League Spartan', system-ui, sans-serif;
+    font-family: 'Nunito', system-ui, sans-serif;
 }
 
 body, button, input, select, textarea {
@@ -111,8 +111,6 @@ Class names can change in a new version. Colours set with the variables above ke
 This theme gives the status page and the panel the colours and font of a company site. Save it as `style.css` next to a `theme.json` with `"target": "both"`, zip both files and upload the zip.
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;700&display=swap');
-
 :root,
 :root[data-theme="light"],
 :root[data-theme="dark"] {

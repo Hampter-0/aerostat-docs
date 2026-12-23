@@ -112,7 +112,7 @@ The server is up when the first exporter answers. When an extra one doesn't, the
 
 A server over a limit is still up. It doesn't count as downtime, and the warning goes to your [notifications](/docs/features/notifications) and the panel, never to visitors or subscribers.
 
-**On the status page.** A new server is hidden from the status page. You can show it under **Status page**, visitors then see whether it is up, but never the figures.
+**On the status page.** A new server is hidden from the status page. You can show it under **Status page**, visitors then see whether it is up. Under **Figures for visitors** you choose what else they see: CPU, memory, disk space of the fullest disk, or network traffic. All of them are off by default. Visitors get the latest numbers instead of the response time. The host name, system, disk names, sizes, graphs and warnings always stay in the panel. The numbers are gone while the server is down or paused.
 
 **What is counted.**
 
