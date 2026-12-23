@@ -11,6 +11,7 @@ Add services under **Services → Add service** and pick a check type:
 | Heartbeat (push) | nothing, your service calls AeroStat | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
 | Alert webhook | nothing, Grafana, Alertmanager or Zabbix send alerts | no alert fires. See [Alert webhooks](#alert-webhooks) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
+| Server | the CPU, memory, disks and network of a server | its exporter answers. See [Servers](#servers) |
 | Ping | a host name or IP address | it answers a ping (ICMP) |
 | SNMP device | a host, optionally with a port (161) | it answers over SNMP v2c, with the expected value when you set one |
 | RADIUS | a host, optionally with a port (1812) | it gives an answer made with the shared secret |
@@ -65,6 +66,62 @@ Installed before 0.45.0? Download the new `docker-compose.yml` first, see [Updat
 AeroStat opens one page at a time, so give these checks an interval of a few minutes and a timeout of 30 seconds.
 
 The container has a network of its own. A page can't reach Redis or the other containers, and the browser can't open them by their Docker name either. Use the address visitors use. If you turned on **Block private addresses**, also set `BROWSER_BLOCK_PRIVATE=true` in `.env`. AeroStat checks the address you enter, and this makes the browser refuse private addresses that a page redirects to.
+
+## Servers
+
+A server check reads the CPU, memory, disk space and network of a server. It warns you when one of them reaches a limit, and draws graphs of a day, week, month and year.
+
+AeroStat doesn't put anything on your server itself. It reads an exporter, a small program that shares the figures over HTTP:
+
+| Server | Exporter | Port |
+| --- | --- | --- |
+| Linux | [node_exporter](https://github.com/prometheus/node_exporter) | 9100 |
+| Windows | [windows_exporter](https://github.com/prometheus-community/windows_exporter) | 9182 |
+| Health of drives (SMART), Linux and Windows | [smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter) | 9633 |
+| NVIDIA GPUs | [nvidia_gpu_exporter](https://github.com/utkuozdemir/nvidia_gpu_exporter) | 9835 |
+
+::: warning Exporters have no password
+Anyone who can reach the port can read everything about the server. Never open it to the internet. Use a private network or VPN, or let the firewall accept only the address of AeroStat. If it has to go over the internet, put a proxy with HTTPS and a password in front of it and fill in the sign-in in AeroStat.
+:::
+
+**On Linux with Docker.** Start node_exporter with the disks of the server mounted read-only. Replace `10.0.0.5` with the private address of the server, so it only listens there:
+
+```yaml
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=10.0.0.5:9100
+```
+
+Without `network_mode: host` and the mount you get the figures of the container instead of the server.
+
+**The server AeroStat runs on.** Use `--web.listen-address=172.17.0.1:9100`, the address of the server inside Docker. The internet can't reach it. Then enter `172.17.0.1:9100` in AeroStat. Does it not answer? Then the firewall of the server blocks Docker. With ufw, allow it with `ufw allow from 172.16.0.0/12 to 172.17.0.1 port 9100 proto tcp`.
+
+**Add the service.** Pick **Server (CPU, memory, disk)** and enter the address, like `10.0.0.5:9100`. AeroStat adds `http://` and `/metrics`. Under **Drives, GPUs and sign-in** you can add up to four more exporters of the same server, one per line. A password is only sent to the host of the first address.
+
+The server is up when the first exporter answers. When an extra one doesn't, the server stays up and its page says which one is missing.
+
+**Limits.** A new server warns at 90% for CPU, memory and disks. Change or empty them per server. The temperature limit counts for drives and GPUs and is off until you fill it in. A warning starts after three checks in a row at or over the limit, and ends after three checks in a row more than 2 points below it. So a short peak stays quiet. A drive that says it is failing always gives a warning, right after the first check that sees it.
+
+A server over a limit is still up. It doesn't count as downtime, and the warning goes to your [notifications](/docs/features/notifications) and the panel, never to visitors or subscribers.
+
+**On the status page.** A new server is hidden from the status page. You can show it under **Status page**, visitors then see whether it is up, but never the figures.
+
+**What is counted.**
+
+- CPU and network are averages since the check before, so they show from the second check on.
+- Memory that the system can free up right away, like the disk cache, counts as free.
+- The percentage of a Linux disk is the same as in `df`. Temporary and container file systems are left out, and so are virtual network cards.
+- With more than 16 disks, the largest 16 are kept.
+
+Figures per 5 minutes are kept for 8 days and per hour for a year, so checking more often doesn't make the database larger. After a year that is about 25 MB for a server with a few disks. **Clear check history** removes them.
 
 ## Docker containers
 
@@ -208,13 +265,13 @@ Click a service to open its page. The **Overview** tab shows:
 - Uptime over the last 24 hours, 30 days and year, and the average response time of the last day. The year comes from the daily history, so it also covers checks older than your history setting.
 - A response-time graph for a day, a week, a month or a year.
 - **Test now** and the newest checks.
-- **Events**: when it went down and came back, slow periods, and the incidents and maintenance it was part of.
+- **Events**: when it went down and came back, slow periods, server limits, and the incidents and maintenance it was part of.
 
 The **Settings** tab holds the form, the push URL, the badge, **Clear check history** and **Delete**.
 
 **Clone** at the top makes a copy with the same settings and secrets, named "(copy)". It starts checking right away, so change the address first if it should check something else.
 
-**Clear check history** removes the checks, uptime days and slow periods of one service, for example after a test. Incidents and maintenance stay. It needs the **Delete services** permission.
+**Clear check history** removes the checks, uptime days, slow periods and server figures of one service, for example after a test. Incidents and maintenance stay. It needs the **Delete services** permission.
 
 ## On the status page
 

@@ -35,6 +35,7 @@ The events you can pick:
 - a service goes down (after two failed checks in a row) or comes back up, with how long it was down
 - the HTTPS certificate of a service runs out soon (off by default, since a channel is often public)
 - services answer slower than their limit, and when they are back to normal (see [Monitoring](/docs/features/monitoring#slow-responses))
+- a server reaches a limit for CPU, memory, disk space or temperature, or has a failing drive (see [Servers](/docs/features/monitoring#servers))
 - an incident is posted, updated or resolved (not for a past incident you add afterwards)
 - maintenance is planned, starts, ends or is cancelled
 

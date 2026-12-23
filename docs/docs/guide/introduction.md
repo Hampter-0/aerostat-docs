@@ -9,7 +9,7 @@ It runs on your own server with Docker: a Rust backend, a Next.js frontend, Post
 ## Features
 
 - A public status page with daily uptime bars for the last 60 days, incidents and maintenance
-- [Checks](/docs/features/monitoring) over HTTP(S) with status codes and keywords, TCP ports, DNS records, ping, Docker containers, databases, game servers and mail servers, plus a warning before an HTTPS certificate runs out
+- [Checks](/docs/features/monitoring) over HTTP(S) with status codes and keywords, TCP ports, DNS records, ping, Docker containers, servers (CPU, memory and disk space), databases, game servers and mail servers, plus a warning before an HTTPS certificate runs out
 - [Incidents and maintenance](/docs/features/incidents) with their real start and end time
 - [Notifications](/docs/features/notifications) on Discord, Slack, Microsoft Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, your own webhook and by email
 - [Users, roles and admins](/docs/features/users) with fine-grained permissions and an activity log
