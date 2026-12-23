@@ -3,10 +3,10 @@ title: Docs
 head:
   - - meta
     - http-equiv: refresh
-      content: 0; url=/docs/about/what-is-aerostat
+      content: 0; url=/docs/about/what-is-aerostatus
   - - link
     - rel: canonical
-      href: https://aerostatus.nl/docs/about/what-is-aerostat
+      href: https://aerostatus.nl/docs/about/what-is-aerostatus
 ---
 
 <script setup>
@@ -15,10 +15,10 @@ import { useRouter } from 'vitepress'
 
 const router = useRouter()
 onMounted(function () {
-  router.go('/docs/about/what-is-aerostat')
+  router.go('/docs/about/what-is-aerostatus')
 })
 </script>
 
 # Docs
 
-Taking you to [What is AeroStat?](/docs/about/what-is-aerostat)
+Taking you to [What is AeroStatus?](/docs/about/what-is-aerostatus)

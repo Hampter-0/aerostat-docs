@@ -3,7 +3,7 @@
 The backend image includes an interactive CLI for tasks that need server access, also when nobody can sign in to the panel:
 
 ```bash
-docker compose exec -it backend aerostat cli
+docker compose exec -it backend aerostatus cli
 ```
 
 Pick a command by its number or name:
@@ -37,11 +37,11 @@ Accounts made with `create-admin` are admins and the [owner](/docs/features/user
 It runs on its own too, without opening the CLI:
 
 ```bash
-docker compose exec -it backend aerostat create-admin --username admin
+docker compose exec -it backend aerostatus create-admin --username admin
 ```
 
 It asks for the password twice. In a script, pass it with `ADMIN_PASSWORD` instead:
 
 ```bash
-docker compose exec -e ADMIN_PASSWORD='a-long-password' backend aerostat create-admin --username admin
+docker compose exec -e ADMIN_PASSWORD='a-long-password' backend aerostatus create-admin --username admin
 ```

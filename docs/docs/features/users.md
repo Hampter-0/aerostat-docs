@@ -6,7 +6,7 @@ Everyone who signs in to the panel has a user account. What they can do comes fr
 
 Click **Invite user** on the **Users** page and fill in their email, roles and permissions, the same as for a new user. They pick their own username and password.
 
-- With email set up, AeroStat sends them the link. The email is a [message template](/docs/features/notifications#message-templates) you can change.
+- With email set up, AeroStatus sends them the link. The email is a [message template](/docs/features/notifications#message-templates) you can change.
 - Without email, copy the link from the page and send it yourself.
 
 A link works once and runs out after 7 days. **Open invites** on the Users page lists the ones nobody used yet. **Withdraw** cancels one. Inviting the same address again replaces the old link. You get an email when someone accepts your invite.
@@ -47,7 +47,7 @@ Permissions come in groups:
 
 Most permissions need their view permission, which is ticked along. Nobody can give a role or permission they don't have themselves.
 
-AeroStat comes with ready-made roles for common jobs. Use them as they are or change them:
+AeroStatus comes with ready-made roles for common jobs. Use them as they are or change them:
 
 | Role | Can |
 | --- | --- |

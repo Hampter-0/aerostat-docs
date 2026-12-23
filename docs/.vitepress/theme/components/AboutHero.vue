@@ -2,7 +2,7 @@
   <div class="about-hero">
     <img src="/logo.svg" alt="" class="about-hero-logo" />
     <div class="about-hero-text">
-      <p class="about-hero-name">AeroStat</p>
+      <p class="about-hero-name">AeroStatus</p>
       <p class="about-hero-tagline">Self-hosted. Fast. Open source.</p>
     </div>
   </div>

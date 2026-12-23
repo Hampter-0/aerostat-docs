@@ -3,11 +3,11 @@ withDefaults(defineProps<{ heading?: boolean }>(), { heading: true })
 
 const questions = [
   {
-    question: 'Is AeroStat free to use?',
-    answer: 'Yes. AeroStat is open source under the MIT license. You host it yourself, so there are no plans, limits or accounts.',
+    question: 'Is AeroStatus free to use?',
+    answer: 'Yes. AeroStatus is open source under the MIT license. You host it yourself, so there are no plans, limits or accounts.',
   },
   {
-    question: 'What can AeroStat check?',
+    question: 'What can AeroStatus check?',
     answer: 'Websites and APIs over HTTP(S), with the status code and a keyword if you like, TCP ports, DNS records, ping and Docker containers. It also checks Postgres, MySQL and Redis, Minecraft and Source game servers, and SMTP, IMAP and POP3 mail servers, and warns before an HTTPS certificate runs out.',
   },
   {
@@ -15,8 +15,8 @@ const questions = [
     answer: 'A server with Docker. Postgres and Redis come with the Docker setup, or you use your own.',
   },
   {
-    question: 'How is AeroStat different from Uptime Kuma and others?',
-    answer: 'Uptime Kuma is a monitoring tool first, with many check types and notification services. AeroStat is a status page first: incidents with updates, planned maintenance, users with roles and permissions, and themes for your own look. It is built in Rust and runs on Postgres and Redis.',
+    question: 'How is AeroStatus different from Uptime Kuma and others?',
+    answer: 'Uptime Kuma is a monitoring tool first, with many check types and notification services. AeroStatus is a status page first: incidents with updates, planned maintenance, users with roles and permissions, and themes for your own look. It is built in Rust and runs on Postgres and Redis.',
   },
   {
     question: 'How do I get told when something goes down?',

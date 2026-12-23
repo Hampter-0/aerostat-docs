@@ -16,7 +16,7 @@ Upload a logo and favicon under **Settings → Appearance**. Emails use the same
 
 **Settings → Appearance → Theme** sets the colours of the status page and the panel. Pick one of the built-in themes:
 
-- **Default**, the standard AeroStat look
+- **Default**, the standard AeroStatus look
 - **Nord**, based on the well-known cool blue colour scheme
 - **Hampternom**, with lavender buttons and the League Spartan font
 
@@ -38,13 +38,13 @@ Every theme has a light and a dark version. Visitors still choose light, dark or
 | Operational, Degraded and slow, Down, Maintenance | The status colours, also for badges and bars |
 | Minor, Major and Critical incident | The colour of an incident by its severity |
 
-It opens on the mode you are using. Switch between **Light** and **Dark** to set each mode on its own. The panel shows your changes right away, in the mode you pick. A bar at the bottom offers **Undo changes** and **Save**, and nothing is saved until you click Save. Like every form in the panel, AeroStat asks before you go to another page or tab with unsaved changes. Empty colours use the theme. Every theme keeps its own changes, so changing Default doesn't change Nord. **Reset all colours** removes the changes of the theme you are looking at.
+It opens on the mode you are using. Switch between **Light** and **Dark** to set each mode on its own. The panel shows your changes right away, in the mode you pick. A bar at the bottom offers **Undo changes** and **Save**, and nothing is saved until you click Save. Like every form in the panel, AeroStatus asks before you go to another page or tab with unsaved changes. Empty colours use the theme. Every theme keeps its own changes, so changing Default doesn't change Nord. **Reset all colours** removes the changes of the theme you are looking at.
 
 A code theme that adds CSS can set colours too, and those win over the theme you pick. The Theme section then shows a notice with a link to turn the code theme off.
 
 ## Footer
 
-Tick **Hide “Powered by AeroStat”** under **Settings → Appearance → Footer** to leave out that line at the bottom of the status page.
+Tick **Hide “Powered by AeroStatus”** under **Settings → Appearance → Footer** to leave out that line at the bottom of the status page.
 
 ## Visitor statistics
 

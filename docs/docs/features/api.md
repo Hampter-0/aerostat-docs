@@ -1,6 +1,6 @@
 # Status API and badges
 
-Every AeroStat site has a small public API, so other sites and tools can show your status. All endpoints allow cross-origin requests and are cached for a short time.
+Every AeroStatus site has a small public API, so other sites and tools can show your status. All endpoints allow cross-origin requests and are cached for a short time.
 
 ## All services
 
@@ -83,7 +83,7 @@ Every [extra status page](/docs/features/status-pages) has its own API and badge
 While the status page is [private](/docs/features/sign-in#private-status-page), the API answers `401` without a key. Make an API key under **System → API keys** and tick **Status API** under **Can read**, then send it with each request:
 
 ```sh
-curl -H 'Authorization: Bearer aerostat_…' https://status.example.com/api/status
+curl -H 'Authorization: Bearer aerostatus_…' https://status.example.com/api/status
 ```
 
 The key opens `/api/status` and `/api/response-times`. Keep it on a server, not in code that runs in the browser, since anyone who sees it can read your status. Badges and share images stay closed on a private page, since an image can't send a key.

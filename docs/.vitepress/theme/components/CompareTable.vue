@@ -21,7 +21,7 @@ const groups = computed(function () {
           return row.other[props.tool] !== undefined
         })
         .map(function (row) {
-          return { label: row.label, cells: [row.aerostat, row.other[props.tool]] }
+          return { label: row.label, cells: [row.aerostatus, row.other[props.tool]] }
         })
       return { title: group.title, rows }
     })
@@ -37,7 +37,7 @@ const groups = computed(function () {
       <thead>
         <tr>
           <th />
-          <th>AeroStat</th>
+          <th>AeroStatus</th>
           <th>{{ name }}</th>
         </tr>
       </thead>

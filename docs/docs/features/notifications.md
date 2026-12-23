@@ -1,6 +1,6 @@
 # Notifications
 
-AeroStat can tell you when something happens on Discord, Slack, Microsoft Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, PagerDuty, your own webhook and by email.
+AeroStatus can tell you when something happens on Discord, Slack, Microsoft Teams, Telegram, Matrix, Signal, ntfy, Gotify, Pushover, PagerDuty, your own webhook and by email.
 
 ## Channels
 
@@ -20,13 +20,13 @@ The chat and push channels open a form of their own. Tokens are stored encrypted
 | **Telegram** | Make a bot with `/newbot` at BotFather and copy the bot token. Add the bot to your group or channel and fill in its chat ID (groups and channels start with `-100`). For a group with topics, add the topic ID. |
 | **Microsoft Teams** | In Teams, open **Workflows** on the channel and pick **Post to a channel when a webhook request is received**. Copy the workflow URL. Messages arrive as an Adaptive Card. |
 | **Matrix** | A bot account on any homeserver. Fill in the homeserver, the room ID (Room settings → Advanced) and the access token of the bot, and invite the bot to the room. |
-| **Signal** | Signal has no official API. Run [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) next to AeroStat and link a phone number to it. Fill in its address, the sender number and the recipients (phone numbers or group IDs, split by commas). |
-| **ntfy** | A topic name, like `aerostat-alerts-x7k2`. Leave the server empty for ntfy.sh or fill in your own. Add an access token for a topic that needs a login. Down messages get the highest priority. |
+| **Signal** | Signal has no official API. Run [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) next to AeroStatus and link a phone number to it. Fill in its address, the sender number and the recipients (phone numbers or group IDs, split by commas). |
+| **ntfy** | A topic name, like `aerostatus-alerts-x7k2`. Leave the server empty for ntfy.sh or fill in your own. Add an access token for a topic that needs a login. Down messages get the highest priority. |
 | **Gotify** | The address of your Gotify server and the token of an application you made in it. |
 | **Pushover** | Your user key (or a group key) and the API token of an application you made on pushover.net. Pick a device to send to one device only. |
 | **PagerDuty** | In PagerDuty, open a service, go to **Integrations** and add **Events API V2**. Copy its integration key. A service or group going down opens an alert and it is resolved when it is back. An incident opens an alert until it is resolved. Other messages, like maintenance, don't go to PagerDuty. The test button opens a test alert and resolves it right away. |
 
-AeroStat refuses addresses that point at cloud metadata services, so a channel can't be used to read secrets from the server it runs on. Addresses in your own network, like a Gotify or signal-cli container, work fine.
+AeroStatus refuses addresses that point at cloud metadata services, so a channel can't be used to read secrets from the server it runs on. Addresses in your own network, like a Gotify or signal-cli container, work fine.
 
 The switch on a card turns a channel off and on again without losing its settings. Turning off Email stops notification emails for everyone. Account emails like reset links and sign-in codes are always sent. Below the cards, pick which events to send.
 
@@ -80,13 +80,15 @@ Your webhook gets a `POST` with `Content-Type: application/json`:
 
 `event` is one of the event names above, like `service_down`, `service_up`, `incident_created` or `maintenance_started`, or `test` for the test button.
 
-With a **webhook secret**, each request has an `X-AeroStat-Signature` header: `sha256=` followed by the HMAC-SHA256 of the raw body, with your secret as key. Check it before you trust a request, for example in Node.js:
+With a **webhook secret**, each request has an `X-AeroStatus-Signature` header: `sha256=` followed by the HMAC-SHA256 of the raw body, with your secret as key. Check it before you trust a request, for example in Node.js:
 
 ```js
 const crypto = require('crypto')
 const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex')
-const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers['x-aerostat-signature'] || ''))
+const ok = crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers['x-aerostatus-signature'] || ''))
 ```
+
+The same value is also in `X-AeroStat-Signature`, the name from before 0.48.0.
 
 Anything other than a `2xx` answer counts as failed and shows up in the [delivery log](#delivery-log).
 
@@ -95,7 +97,7 @@ Anything other than a `2xx` answer counts as failed and shows up in the [deliver
 ![Editing a message template with a live preview](/screenshots/template.png)
 
 ::: v-pre
-**Settings → Notifications → Message templates** lists every message AeroStat sends, with its subject and whether it is on. Click **Edit** to change one.
+**Settings → Notifications → Message templates** lists every message AeroStatus sends, with its subject and whether it is on. Click **Edit** to change one.
 
 There are two kinds:
 

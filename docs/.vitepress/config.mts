@@ -2,9 +2,9 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'en',
-  title: 'AeroStat',
-  titleTemplate: ':title, AeroStat docs',
-  description: 'Install, configure and run AeroStat, the self-hosted status page with uptime monitoring, incidents and maintenance.',
+  title: 'AeroStatus',
+  titleTemplate: ':title, AeroStatus docs',
+  description: 'Install, configure and run AeroStatus, the self-hosted status page with uptime monitoring, incidents and maintenance.',
   cleanUrls: true,
   appearance: 'force-dark',
   lastUpdated: true,
@@ -18,26 +18,26 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
     nav: [
-      { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat', activeMatch: '^/docs/about/what-is-aerostat' },
+      { text: 'What is AeroStatus?', link: '/docs/about/what-is-aerostatus', activeMatch: '^/docs/about/what-is-aerostatus' },
       { text: 'Docs', link: '/docs/guide/introduction', activeMatch: '^/docs/(guide|features|reference)/' },
       {
         text: 'Compare',
         activeMatch: '^/docs/about/compare',
         items: [
-          { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
-          { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
-          { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
-          { text: 'AeroStat vs Statping-ng', link: '/docs/about/compare-statping' },
+          { text: 'AeroStatus vs Uptime Kuma', link: '/docs/about/compare' },
+          { text: 'AeroStatus vs Gatus', link: '/docs/about/compare-gatus' },
+          { text: 'AeroStatus vs Kener', link: '/docs/about/compare-kener' },
+          { text: 'AeroStatus vs Statping-ng', link: '/docs/about/compare-statping' },
         ],
       },
-      { text: 'Releases', link: 'https://github.com/Hampter-0/AeroStat/releases' },
+      { text: 'Releases', link: 'https://github.com/Hampter-0/AeroStatus/releases' },
     ],
     sidebar: {
       '/docs/': [
         {
           text: 'Getting started',
           items: [
-            { text: 'What is AeroStat?', link: '/docs/about/what-is-aerostat' },
+            { text: 'What is AeroStatus?', link: '/docs/about/what-is-aerostatus' },
             { text: 'Introduction', link: '/docs/guide/introduction' },
             { text: 'Installation', link: '/docs/guide/installation' },
             { text: 'Reverse proxy and HTTPS', link: '/docs/guide/reverse-proxy' },
@@ -46,7 +46,7 @@ export default defineConfig({
           ],
         },
         {
-          text: 'Using AeroStat',
+          text: 'Using AeroStatus',
           items: [
             { text: 'Monitoring', link: '/docs/features/monitoring' },
             { text: 'Incidents and maintenance', link: '/docs/features/incidents' },
@@ -73,16 +73,16 @@ export default defineConfig({
         {
           text: 'Compare',
           items: [
-            { text: 'AeroStat vs Uptime Kuma', link: '/docs/about/compare' },
-            { text: 'AeroStat vs Gatus', link: '/docs/about/compare-gatus' },
-            { text: 'AeroStat vs Kener', link: '/docs/about/compare-kener' },
-            { text: 'AeroStat vs Statping-ng', link: '/docs/about/compare-statping' },
+            { text: 'AeroStatus vs Uptime Kuma', link: '/docs/about/compare' },
+            { text: 'AeroStatus vs Gatus', link: '/docs/about/compare-gatus' },
+            { text: 'AeroStatus vs Kener', link: '/docs/about/compare-kener' },
+            { text: 'AeroStatus vs Statping-ng', link: '/docs/about/compare-statping' },
           ],
         },
       ],
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/Hampter-0/AeroStat' },
+      { icon: 'github', link: 'https://github.com/Hampter-0/AeroStatus' },
       { icon: 'discord', link: 'https://discord.gg/45gRX62b77' },
     ],
     search: {
@@ -97,7 +97,7 @@ export default defineConfig({
     },
     footer: {
       message: 'Released under the MIT License.',
-      copyright: '© 2026 AeroStat',
+      copyright: '© 2026 AeroStatus',
     },
   },
 })

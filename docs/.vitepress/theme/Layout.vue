@@ -17,7 +17,7 @@ const { frontmatter } = useData()
       </template>
     </template>
     <template #home-features-before>
-      <h2 v-if="frontmatter.landing" class="home-heading features-heading">Why AeroStat?</h2>
+      <h2 v-if="frontmatter.landing" class="home-heading features-heading">Why AeroStatus?</h2>
     </template>
   </Layout>
 </template>

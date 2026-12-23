@@ -6,10 +6,10 @@
         <span />
         <span />
       </div>
-      <img src="/screenshots/dashboard.png" alt="The AeroStat admin panel with the dashboard" width="1280" height="860" loading="lazy" />
+      <img src="/screenshots/dashboard.png" alt="The AeroStatus admin panel with the dashboard" width="1280" height="860" loading="lazy" />
     </figure>
     <figure class="phone">
-      <img src="/screenshots/status-page-mobile.png" alt="The AeroStat status page on a phone" width="780" height="1688" loading="lazy" />
+      <img src="/screenshots/status-page-mobile.png" alt="The AeroStatus status page on a phone" width="780" height="1688" loading="lazy" />
     </figure>
   </section>
 </template>

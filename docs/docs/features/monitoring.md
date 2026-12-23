@@ -8,7 +8,7 @@ Add services under **Services → Add service** and pick a check type:
 | Page in a real browser | a URL | the page loads in a real browser, with its scripts. See [Real browser](#real-browser) |
 | gRPC service | a host, optionally with a port (50051) | its health service says `SERVING`. See [Options per type](#options-per-type) |
 | WebSocket | a `ws://` or `wss://` address | it accepts the WebSocket handshake |
-| Heartbeat (push) | nothing, your service calls AeroStat | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
+| Heartbeat (push) | nothing, your service calls AeroStatus | a call arrives at least once per interval. See [Heartbeat checks](#heartbeat-checks) |
 | Alert webhook | nothing, Grafana, Alertmanager or Zabbix send alerts | no alert fires. See [Alert webhooks](#alert-webhooks) |
 | DNS record | a domain name and a record type: A, AAAA, CNAME, MX or TXT | the name has records of that type, and one of them has the expected value when you set one |
 | Server | the CPU, memory, disks and network of a server | its exporter answers. See [Servers](#servers) |
@@ -39,9 +39,9 @@ Checks run every 30 seconds up to every 24 hours, with a timeout of 10 seconds. 
 ## Options per type
 
 - **SNMP.** Enter the community of the device, or leave it empty for `public`. The **OID** is the value to ask for. Empty asks how long the device has been running. With **Must be** the check is down when the value is something else, for example `1` for a port that has to be up. The community is sent unencrypted, that is how SNMP v2c works, so use it inside your own network.
-- **RADIUS.** Add AeroStat's address as a client on the RADIUS server, with a shared secret. AeroStat asks for the server's status, which FreeRADIUS answers by default. Some other servers don't know that question. Fill in a **Username** for those. AeroStat then tries to sign in with a random password. A refusal counts as up, because the server answered. Use a name that doesn't exist, so no real account gets locked.
+- **RADIUS.** Add AeroStatus's address as a client on the RADIUS server, with a shared secret. AeroStatus asks for the server's status, which FreeRADIUS answers by default. Some other servers don't know that question. Fill in a **Username** for those. AeroStatus then tries to sign in with a random password. A refusal counts as up, because the server answered. Use a name that doesn't exist, so no real account gets locked.
 - **MQTT.** Without options the check is up when the broker answers. With a username the sign-in has to work too. With a **Topic** a message has to arrive within the timeout, and it can have to contain a word. A retained message arrives right away, so that works best.
-- **gRPC.** AeroStat calls `grpc.health.v1.Health/Check`. Enter a **Service name** to ask about one service. Without a name, a server that has no health service is up as well, because it answered.
+- **gRPC.** AeroStatus calls `grpc.health.v1.Health/Check`. Enter a **Service name** to ask about one service. Without a name, a server that has no health service is up as well, because it answered.
 - **Steam.** Asks Steam whether it lists a server on this IPv4 address and port. Make a key at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey).
 - **TLS.** MQTT, Kafka, MongoDB and gRPC have **Use TLS**, for ports that only take encrypted connections. Turn on **Ignore certificate errors** for a self-signed certificate.
 
@@ -63,15 +63,15 @@ docker compose up -d
 
 Installed before 0.45.0? Download the new `docker-compose.yml` first, see [Updating](/docs/guide/updating).
 
-AeroStat opens one page at a time, so give these checks an interval of a few minutes and a timeout of 30 seconds.
+AeroStatus opens one page at a time, so give these checks an interval of a few minutes and a timeout of 30 seconds.
 
-The container has a network of its own. A page can't reach Redis or the other containers, and the browser can't open them by their Docker name either. Use the address visitors use. If you turned on **Block private addresses**, also set `BROWSER_BLOCK_PRIVATE=true` in `.env`. AeroStat checks the address you enter, and this makes the browser refuse private addresses that a page redirects to.
+The container has a network of its own. A page can't reach Redis or the other containers, and the browser can't open them by their Docker name either. Use the address visitors use. If you turned on **Block private addresses**, also set `BROWSER_BLOCK_PRIVATE=true` in `.env`. AeroStatus checks the address you enter, and this makes the browser refuse private addresses that a page redirects to.
 
 ## Servers
 
 A server check reads the CPU, memory, disk space and network of a server. It warns you when one of them reaches a limit, and draws graphs of a day, week, month and year.
 
-AeroStat doesn't put anything on your server itself. It reads an exporter, a small program that shares the figures over HTTP:
+AeroStatus doesn't put anything on your server itself. It reads an exporter, a small program that shares the figures over HTTP:
 
 | Server | Exporter | Port |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ AeroStat doesn't put anything on your server itself. It reads an exporter, a sma
 | NVIDIA GPUs | [nvidia_gpu_exporter](https://github.com/utkuozdemir/nvidia_gpu_exporter) | 9835 |
 
 ::: warning Exporters have no password
-Anyone who can reach the port can read everything about the server. Never open it to the internet. Use a private network or VPN, or let the firewall accept only the address of AeroStat. If it has to go over the internet, put a proxy with HTTPS and a password in front of it and fill in the sign-in in AeroStat.
+Anyone who can reach the port can read everything about the server. Never open it to the internet. Use a private network or VPN, or let the firewall accept only the address of AeroStatus. If it has to go over the internet, put a proxy with HTTPS and a password in front of it and fill in the sign-in in AeroStatus.
 :::
 
 **On Linux with Docker.** Start node_exporter with the disks of the server mounted read-only. Replace `10.0.0.5` with the private address of the server, so it only listens there:
@@ -102,9 +102,9 @@ services:
 
 Without `network_mode: host` and the mount you get the figures of the container instead of the server.
 
-**The server AeroStat runs on.** Use `--web.listen-address=172.17.0.1:9100`, the address of the server inside Docker. The internet can't reach it. Then enter `172.17.0.1:9100` in AeroStat. Does it not answer? Then the firewall of the server blocks Docker. With ufw, allow it with `ufw allow from 172.16.0.0/12 to 172.17.0.1 port 9100 proto tcp`.
+**The server AeroStatus runs on.** Use `--web.listen-address=172.17.0.1:9100`, the address of the server inside Docker. The internet can't reach it. Then enter `172.17.0.1:9100` in AeroStatus. Does it not answer? Then the firewall of the server blocks Docker. With ufw, allow it with `ufw allow from 172.16.0.0/12 to 172.17.0.1 port 9100 proto tcp`.
 
-**Add the service.** Pick **Server (CPU, memory, disk)** and enter the address, like `10.0.0.5:9100`. AeroStat adds `http://` and `/metrics`. Under **Drives, GPUs and sign-in** you can add up to four more exporters of the same server, one per line. A password is only sent to the host of the first address.
+**Add the service.** Pick **Server (CPU, memory, disk)** and enter the address, like `10.0.0.5:9100`. AeroStatus adds `http://` and `/metrics`. Under **Drives, GPUs and sign-in** you can add up to four more exporters of the same server, one per line. A password is only sent to the host of the first address.
 
 The server is up when the first exporter answers. When an extra one doesn't, the server stays up and its page says which one is missing.
 
@@ -125,9 +125,9 @@ Figures per 5 minutes are kept for 8 days and per hour for a year, so checking m
 
 ## Docker containers
 
-A Docker check asks Docker whether a container runs. AeroStat only reads. It never starts, stops or changes containers.
+A Docker check asks Docker whether a container runs. AeroStatus only reads. It never starts, stops or changes containers.
 
-**Containers on the same server.** Start the read-only Docker proxy that comes with AeroStat. Add `docker` to `COMPOSE_PROFILES` in `.env`, so updates keep it running too:
+**Containers on the same server.** Start the read-only Docker proxy that comes with AeroStatus. Add `docker` to `COMPOSE_PROFILES` in `.env`, so updates keep it running too:
 
 ```bash
 COMPOSE_PROFILES=postgres,docker
@@ -139,9 +139,9 @@ Leave out `postgres` when you use your own Postgres. Then start it:
 docker compose up -d
 ```
 
-Then add a service with the type **Docker container**: pick **This server** and choose the container from the list. A container with a health check counts as down while it is unhealthy. While it is still starting, AeroStat waits: no result is saved and no message is sent until Docker calls it healthy or unhealthy.
+Then add a service with the type **Docker container**: pick **This server** and choose the container from the list. A container with a health check counts as down while it is unhealthy. While it is still starting, AeroStatus waits: no result is saved and no message is sent until Docker calls it healthy or unhealthy.
 
-**Containers on other servers.** Run the same proxy on that server and make its port reachable only for AeroStat, for example over a private network or VPN:
+**Containers on other servers.** Run the same proxy on that server and make its port reachable only for AeroStatus, for example over a private network or VPN:
 
 ```yaml
 services:
@@ -168,7 +168,7 @@ The backend looks for the proxy at `http://docker-proxy:2375`. To use something 
 
 - **Look for a keyword.** The page must contain a word (like `Welcome`), or must not contain one (like `Error`). Upper and lower case don't matter, and only the first 2 MB of a page is searched.
 - **Check a value in a JSON answer.** Enter a path like `status`, `data.status` or `checks[0].state` under **JSON value**, and what it must be under **Must be**, like `ok`. Strings compare without quotes, and `true`, `3` or `null` as written. Leave **Must be** empty and the path only has to be there. An answer that isn't JSON fails the check.
-- **Warn before the certificate runs out.** For `https://` addresses AeroStat reads the certificate every few hours and sends one notification when it expires within the chosen number of days (14 by default, empty turns it off). A certificate that has already run out fails the check itself.
+- **Warn before the certificate runs out.** For `https://` addresses AeroStatus reads the certificate every few hours and sends one notification when it expires within the chosen number of days (14 by default, empty turns it off). A certificate that has already run out fails the check itself.
 
 Notifications say why a check failed, for example the status code, a missing keyword, a refused connection or a DNS record with another value.
 
@@ -202,7 +202,7 @@ Click **Pause** on the **Settings** tab of a service to stop checking it, for ex
 
 ## Heartbeat checks
 
-Some things can't be checked from outside, like a backup script, a cron job or a server behind a firewall. A heartbeat check turns it around: the job calls AeroStat when it ran, and AeroStat warns when the calls stop.
+Some things can't be checked from outside, like a backup script, a cron job or a server behind a firewall. A heartbeat check turns it around: the job calls AeroStatus when it ran, and AeroStatus warns when the calls stop.
 
 1. Add a service with the type **Heartbeat (push)** and set **Expect a heartbeat every** to how often the job runs.
 2. Open the service. Its **Settings** tab shows the **Push URL**, with lines to copy for curl and cron.
@@ -222,7 +222,7 @@ Anyone with the URL can send heartbeats, so keep it private, like a password.
 
 ## Alert webhooks
 
-Already watch something with Grafana, Alertmanager or Zabbix? Send its alerts to AeroStat and show the result on the status page. The service is down while an alert fires and up again once the alert is resolved. AeroStat never checks it itself.
+Already watch something with Grafana, Alertmanager or Zabbix? Send its alerts to AeroStatus and show the result on the status page. The service is down while an alert fires and up again once the alert is resolved. AeroStatus never checks it itself.
 
 1. Add a service with the type **Alert webhook**.
 2. Open the service. Its **Settings** tab shows the **Alert URL**.
@@ -283,7 +283,7 @@ Open **Status page** on a service to choose how visitors see it:
 
 ## Slow responses
 
-Give a service a limit with **Slow above (ms)**, for example 2000. AeroStat warns when it answers slower than that. Leave the field empty for no slow warnings. It looks at the last checks of a service right after every check:
+Give a service a limit with **Slow above (ms)**, for example 2000. AeroStatus warns when it answers slower than that. Leave the field empty for no slow warnings. It looks at the last checks of a service right after every check:
 
 - A check is **slow** when it took longer than the service's limit.
 - A service **turns slow** when 3 of its last 5 checks were slow, so one hiccup stays quiet. Want a warning for every slow check? Set it to 1 of the last 1 under **Settings → Monitoring**.

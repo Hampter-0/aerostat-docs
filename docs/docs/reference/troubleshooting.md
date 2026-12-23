@@ -14,9 +14,9 @@ Add `-f` to follow new lines live, `--tail 200` for only the last 200 lines, or 
 
 ## A service shows as down with status 403, but it works in your browser
 
-The site is probably behind Cloudflare or another firewall that blocks automated requests. AeroStat identifies itself as `AeroStat/<version> (+https://github.com/Hampter-0/AeroStat)`, which most setups allow. If it is still blocked, add a rule in the firewall that lets your AeroStat server's IP address through.
+The site is probably behind Cloudflare or another firewall that blocks automated requests. AeroStatus identifies itself as `AeroStatus/<version> (+https://github.com/Hampter-0/AeroStatus)`, which most setups allow. If it is still blocked, add a rule in the firewall that lets your AeroStatus server's IP address through.
 
-## A service is down only from AeroStat
+## A service is down only from AeroStatus
 
 Checks run from inside the backend container. Test from the same network with:
 
@@ -52,7 +52,7 @@ Everything below runs from the server with the [command line](/docs/reference/cl
 
 ## Every visitor has the same IP
 
-AeroStat sees your proxy's address instead of the visitor's. Check the [reverse proxy](/docs/guide/reverse-proxy) setup, and the [Cloudflare part](/docs/guide/reverse-proxy#cloudflare-in-front-of-your-proxy) when you use Cloudflare.
+AeroStatus sees your proxy's address instead of the visitor's. Check the [reverse proxy](/docs/guide/reverse-proxy) setup, and the [Cloudflare part](/docs/guide/reverse-proxy#cloudflare-in-front-of-your-proxy) when you use Cloudflare.
 
 ## Passkeys stopped working
 

@@ -1,10 +1,10 @@
 # Introduction
 
-AeroStat is a self-hosted status page. It checks your websites, APIs, servers and DNS, shows visitors how they are doing with daily uptime bars, and lets you post incidents and planned maintenance from a small admin panel at `/manage`.
+AeroStatus is a self-hosted status page. It checks your websites, APIs, servers and DNS, shows visitors how they are doing with daily uptime bars, and lets you post incidents and planned maintenance from a small admin panel at `/manage`.
 
 It runs on your own server with Docker: a Rust backend, a Next.js frontend, Postgres and Redis. You configure it with a single `.env` file.
 
-![The AeroStat status page](/screenshots/status-page-operational.png)
+![The AeroStatus status page](/screenshots/status-page-operational.png)
 
 ## Features
 
@@ -34,6 +34,6 @@ It runs on your own server with Docker: a Rust backend, a Next.js frontend, Post
 
 ## Run it somewhere else
 
-A status page can't report an outage of the server it runs on. If AeroStat and your services share a server, a crash or network problem takes them all down at once and nobody gets a notification. Run AeroStat on another server, ideally with another provider or in another region than the services it watches. A small VPS is plenty.
+A status page can't report an outage of the server it runs on. If AeroStatus and your services share a server, a crash or network problem takes them all down at once and nobody gets a notification. Run AeroStatus on another server, ideally with another provider or in another region than the services it watches. A small VPS is plenty.
 
 Ready? Go to [Installation](/docs/guide/installation).

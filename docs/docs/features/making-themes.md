@@ -71,7 +71,7 @@ The theme CSS is added after the built-in styles and after the colours from **Cu
 
 ## Fonts
 
-Inter and League Spartan come with AeroStat, so you can use those by name. Load another font with `@import` at the top of `style.css`, then set it on the root:
+Inter and League Spartan come with AeroStatus, so you can use those by name. Load another font with `@import` at the top of `style.css`, then set it on the root:
 
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap');

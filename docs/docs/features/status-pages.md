@@ -1,11 +1,11 @@
 ---
 title: More status pages
-description: Run several status pages from one AeroStat, each with its own services, domain, look, password and subscribers.
+description: Run several status pages from one AeroStatus, each with its own services, domain, look, password and subscribers.
 ---
 
 # More status pages
 
-One AeroStat can run several status pages, like one per product or customer. Each extra page shows only the services you pick, with its own name, look and address. Everything else stays in one place: the checks, the incidents, the team and the notifications.
+One AeroStatus can run several status pages, like one per product or customer. Each extra page shows only the services you pick, with its own name, look and address. Everything else stays in one place: the checks, the incidents, the team and the notifications.
 
 The page you already have is the **main status page**. It keeps its settings under **Settings** and works as before.
 
@@ -34,12 +34,12 @@ An incident has one title and one set of updates, the same on every page it show
 ## A domain of its own
 
 1. Point the DNS of the domain to your server, like you did for the main domain.
-2. Let your [reverse proxy](/docs/guide/reverse-proxy#more-than-one-domain) send the domain to AeroStat, with a certificate.
+2. Let your [reverse proxy](/docs/guide/reverse-proxy#more-than-one-domain) send the domain to AeroStatus, with a certificate.
 3. Fill in the domain on the page and save.
 
-AeroStat picks the page from the domain the visitor opened, so the proxy has to pass the original host. A domain that no page uses shows the main status page.
+AeroStatus picks the page from the domain the visitor opened, so the proxy has to pass the original host. A domain that no page uses shows the main status page.
 
-The panel only works on the main address. On the domain of an extra page `/manage` gives a 404, and AeroStat refuses the domain of the main page for an extra page.
+The panel only works on the main address. On the domain of an extra page `/manage` gives a 404, and AeroStatus refuses the domain of the main page for an extra page.
 
 ## A password
 

@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="docs/public/logo.svg" alt="AeroStat logo" width="120" />
+<img src="docs/public/logo.svg" alt="AeroStatus logo" width="120" />
 
-# AeroStat docs
+# AeroStatus docs
 
-[![AeroStat](https://img.shields.io/badge/AeroStat-main%20repo-56C7E4?logo=github&logoColor=white)](https://github.com/Hampter-0/AeroStat)
+[![AeroStatus](https://img.shields.io/badge/AeroStatus-main%20repo-56C7E4?logo=github&logoColor=white)](https://github.com/Hampter-0/AeroStatus)
 [![Site](https://img.shields.io/badge/aerostatus.nl-live-1678C2?logo=readthedocs&logoColor=white)](https://aerostatus.nl)
 [![VitePress](https://img.shields.io/badge/VitePress-1.6-646CFF?logo=vite&logoColor=white)](https://vitepress.dev)
 
-**The website and documentation of AeroStat: the landing page on [aerostatus.nl](https://aerostatus.nl) and the docs on [aerostatus.nl/docs](https://aerostatus.nl/docs/).**
+**The website and documentation of AeroStatus: the landing page on [aerostatus.nl](https://aerostatus.nl) and the docs on [aerostatus.nl/docs](https://aerostatus.nl/docs/).**
 
-AeroStat itself, a self-hosted status page with uptime monitoring, incidents and maintenance, lives in the
-[main repository](https://github.com/Hampter-0/AeroStat).
+AeroStatus itself, a self-hosted status page with uptime monitoring, incidents and maintenance, lives in the
+[main repository](https://github.com/Hampter-0/AeroStatus).
 
 </div>
 

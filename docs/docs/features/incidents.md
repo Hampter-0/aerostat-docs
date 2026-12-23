@@ -56,7 +56,7 @@ Planned maintenance is yellow, maintenance in progress blue. A service that is d
 
 Cancelled maintenance can be brought back.
 
-AeroStat adds an **In progress** update when the maintenance starts and a **Completed** update when it ends, so you don't have to post them. Posting one yourself, earlier or with your own message, works too. It isn't added twice.
+AeroStatus adds an **In progress** update when the maintenance starts and a **Completed** update when it ends, so you don't have to post them. Posting one yourself, earlier or with your own message, works too. It isn't added twice.
 
 The newest update in the timeline sets the status. Posting an update or editing the newest one to **In progress** or **Completed** moves the start or end to now. Editing an older update only changes the timeline.
 
@@ -70,7 +70,7 @@ Pick how often it comes back under **Repeats**:
 
 Pick the timezone the times are in. A window at 02:00 stays at 02:00 when the clocks change. Each window lasts as long as the first one. Starting early or finishing early doesn't change the rest of the series: the next window keeps the planned time and length.
 
-When a window ends, AeroStat plans the next one with the same title, description and services, and sends the usual "maintenance planned" message. Visitors see the next window on the status page. The repeat moves to the new window, so edit or cancel that one to change or stop the series. Windows missed while the server was off are skipped.
+When a window ends, AeroStatus plans the next one with the same title, description and services, and sends the usual "maintenance planned" message. Visitors see the next window on the status page. The repeat moves to the new window, so edit or cancel that one to change or stop the series. Windows missed while the server was off are skipped.
 
 ### Team calendar
 

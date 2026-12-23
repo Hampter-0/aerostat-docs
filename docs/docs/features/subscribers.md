@@ -13,7 +13,7 @@ Until both are set, the switch says what is missing and the status page shows no
 
 ## On the status page
 
-The header gets an **Updates by email** button. A visitor fills in their email address and picks what they want to hear about: everything, or only some groups of services. AeroStat then sends a confirmation link, which works for 7 days. Nothing else is sent before they click it. Right after they confirm, they get a short email that says it worked, with what they picked.
+The header gets an **Updates by email** button. A visitor fills in their email address and picks what they want to hear about: everything, or only some groups of services. AeroStatus then sends a confirmation link, which works for 7 days. Nothing else is sent before they click it. Right after they confirm, they get a short email that says it worked, with what they picked.
 
 Every update email has a **Stop these emails** link at the bottom. It opens a page on the status page where one click on **Stop updates** is enough. Mail apps like Gmail also show their own unsubscribe button, which works in one click too. The confirmation email has the link too, for someone who changes their mind right away.
 

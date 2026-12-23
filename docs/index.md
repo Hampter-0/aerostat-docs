@@ -1,9 +1,9 @@
 ---
 layout: home
 landing: true
-title: AeroStat, The status page you host yourself
+title: AeroStatus, The status page you host yourself
 titleTemplate: false
-description: AeroStat is an open-source, self-hosted status page built in Rust. It checks your websites, APIs, servers and DNS, shows their uptime and lets you post incidents and maintenance.
+description: AeroStatus is an open-source, self-hosted status page built in Rust. It checks your websites, APIs, servers and DNS, shows their uptime and lets you post incidents and maintenance.
 head:
   - - link
     - rel: canonical
@@ -16,7 +16,7 @@ head:
       content: https://aerostatus.nl/
   - - meta
     - property: og:title
-      content: AeroStat, The status page you host yourself
+      content: AeroStatus, The status page you host yourself
   - - meta
     - property: og:description
       content: Open-source, self-hosted status page with uptime monitoring, incidents and maintenance.
@@ -25,7 +25,7 @@ head:
       content: summary
 
 hero:
-  name: AeroStat
+  name: AeroStatus
   text: Simple. Fast. Self‑hosted.
   tagline: An open-source status page built in Rust. It checks your websites, APIs, servers and DNS, shows visitors how they are doing and lets you post incidents and maintenance.
   actions:

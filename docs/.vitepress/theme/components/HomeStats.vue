@@ -8,7 +8,7 @@ const stats = [
 </script>
 
 <template>
-  <section class="stats" aria-label="AeroStat in numbers">
+  <section class="stats" aria-label="AeroStatus in numbers">
     <div v-for="stat in stats" :key="stat.value" class="stat">
       <strong>{{ stat.value }}</strong>
       <span>
