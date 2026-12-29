@@ -6,6 +6,21 @@ docker compose pull && docker compose up -d
 
 This is also what **Copy update command** in the panel gives you. Database migrations run on start, and AeroStatus makes a [backup](/docs/features/backups) before it changes the database.
 
+## What stays the same in 1.x
+
+From 1.0 on you can update within 1.x without reading up first:
+
+- **Your data comes along.** You can go from any older version straight to the newest one. AeroStatus changes the database itself and makes a backup first.
+- **The API stays.** The [status API](/docs/features/api), metrics, badges, push URLs and the webhook only get new fields. Existing ones keep their name and meaning.
+- **Your settings stay.** Lines in `.env` and an older `docker-compose.yml` keep working.
+- **Your code themes stay.** The class names and variables named in the docs keep working. Other parts of the page can change.
+
+Something that has to break waits for 2.0 and is announced in the releases first. A security fix is the only exception.
+
+Going back to an older version is not supported once the database has changed. Restore the backup from before the update instead.
+
+## Releases
+
 What changed in each version is in the [releases](https://github.com/Hampter-0/AeroStatus/releases).
 
 ::: tip Docker container checks
@@ -28,7 +43,7 @@ Then set the same password in `DB_PASSWORD` in `.env`, and in `DATABASE_URL` if 
 
 ## From AeroStat to AeroStatus
 
-AeroStat is called AeroStatus since 0.48.0. You don't have to do anything: update like always and your data, sign-ins, API keys and settings stay. These old names keep working for now:
+AeroStat is called AeroStatus since 0.48.0. You don't have to do anything: update like always and your data, sign-ins, API keys and settings stay. These old names keep working in every 1.x version and go away in 2.0:
 
 | | Old name | New name |
 | --- | --- | --- |

@@ -85,6 +85,10 @@
     display: none;
 }
 
+.VPSidebarItem.level-1 + .VPSidebarItem.level-1 {
+    margin-top: 4px;
+}
+
 .VPSidebarItem.level-1 > .item {
     padding: 0 10px;
     border-radius: 8px;

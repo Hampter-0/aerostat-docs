@@ -26,7 +26,7 @@ Every AeroStatus site has a small public API, so other sites and tools can show 
 }
 ```
 
-`status` is one of `operational`, `degraded` (an incident is ongoing), `outage` (a service is down), `maintenance` or `no_services`. A service is `online`, `offline`, `pending` (not checked yet) or `paused`. `slow` is true while it answers much slower than usual. Each incident and maintenance lists the ids of the `services` it affects. Check URLs are never included.
+`status` is one of `operational`, `degraded` (an incident is ongoing), `outage` (a service is down outside maintenance), `maintenance` or `no_services`. A service is `online`, `offline`, `pending` (not checked yet) or `paused`. `slow` is true while it answers much slower than usual. Each incident and maintenance lists the ids of the `services` it affects. Check URLs are never included.
 
 `uptime` is the share of checks that were up over the last 24 hours, 7, 30 and 90 days, in percent with two decimals. It is the same number the uptime badge shows. A period without any checks yet, like for a service you just added, is `null`. Checks are kept as long as **Keep check history for** under **Settings → Monitoring** (60 days by default), so with a shorter history `90d` covers what is kept. The numbers are worked out once a minute.
 

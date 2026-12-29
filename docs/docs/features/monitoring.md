@@ -116,7 +116,7 @@ A server over a limit is still up. It doesn't count as downtime, and the warning
 
 **What is counted.**
 
-- CPU and network are averages since the check before, so they show from the second check on.
+- CPU and network are averages since the check before, so they show from the second check on. With a check every hour you see the average of that hour. Check every minute or so to see short peaks.
 - Memory that the system can free up right away, like the disk cache, counts as free.
 - The percentage of a Linux disk is the same as in `df`. Temporary and container file systems are left out, and so are virtual network cards.
 - With more than 16 disks, the largest 16 are kept.
@@ -179,7 +179,7 @@ Open **Request** in the service form to change how an HTTP check asks. WebSocket
 - **Method.** GET by default. HEAD, POST, PUT, PATCH, DELETE and OPTIONS work too.
 - **Headers.** One per line, as `Name: value`, like `X-Api-Key: abc123`.
 - **Body.** For POST, PUT and PATCH. A body that looks like JSON is sent as JSON, unless a `Content-Type` header says otherwise.
-- **Sign-in.** Basic with a username and password, or a bearer token. The password or token is stored encrypted and never shown again. Leave it empty when you save to keep the saved one.
+- **Sign-in.** Basic with a username and password, or a bearer token. The password or token is stored encrypted and never shown again. Leave it empty when you save to keep the saved one. When the server in the address or the proxy changes, enter it again.
 - **Ignore certificate errors.** For self-signed certificates. The check still fails when nothing answers.
 - **Follow redirects.** 10 by default. With 0 the redirect itself is the answer, so you can expect a `301` or `302`.
 - **Proxy.** The check goes through an `http://`, `https://` or `socks5://` proxy. A username and password can go in the address, like `http://user:pass@proxy.local:3128`.
@@ -239,7 +239,7 @@ curl -fsS -X POST -H "Content-Type: application/json" \
   https://status.example.com/api/push/<token>
 ```
 
-The alert's summary, or its name, shows in the check log and in notifications. When several alerts fire at once, the service stays down until all of them are resolved. Uptime counts the alerts that came in, so a service that has never had an alert has no uptime yet. Keep the URL private, like a password.
+The alert's summary, or its name, shows in the check log and in notifications. When several alerts fire at once, the service stays down until all of them are resolved. It is down from the alert until the alert is resolved, however long that takes. Uptime counts the alerts that came in, so a service that has never had an alert has no uptime yet. Keep the URL private, like a password.
 
 ## Groups
 

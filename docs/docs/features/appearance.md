@@ -57,7 +57,7 @@ Count the visitors of the status page with Plausible, Umami, Matomo or Google An
 | **Matomo** | The site ID (Administration → Websites → Manage) and where Matomo runs. |
 | **Google Analytics** | The measurement ID, like `G-XXXXXXXXXX` (Admin → Data streams). |
 
-The script only goes on the status page, never on the panel. Pick **Off** to remove it. Check whether your visitors need a cookie notice for the tool you pick. Plausible, Umami and Matomo can work without cookies.
+The script only goes on the status page, never on the panel. Choosing it needs the **Custom code** permission, since it runs for every visitor. Pick **Off** to remove it. Check whether your visitors need a cookie notice for the tool you pick. Plausible, Umami and Matomo can work without cookies.
 
 ## Notices on the status page
 
